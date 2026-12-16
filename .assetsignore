@@ -1,6 +1,7 @@
-.git
+.git/
+.wrangler/
 .gitignore
 .assetsignore
 wrangler.jsonc
-.wrangler
+cf-worker.js
 *.sql

@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers – web Wildero (wildero.cz)
+  "name": "wildero-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    // adresy zůstávají přesně jako dřív (např. /onas.html)
+    "html_handling": "none"
+  }
+}

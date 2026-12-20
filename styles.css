@@ -3447,3 +3447,22 @@ input:disabled+.slider {
     font-size: 1.15rem;
     line-height: 1.6;
 }
+
+/* ===== Skutečné odměny – náhledy produktů (prosinec 2026) ===== */
+.real-rewards{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1100px;margin:0 auto 3rem;text-align:left}
+.real-reward{margin:0;background:#FDFBF6;border:1px solid rgba(56,94,60,.10);border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(56,94,60,.08);display:flex;flex-direction:column}
+.real-reward__img{aspect-ratio:4/3;background:#F6EEDD;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.real-reward__img img{width:100%;height:100%;object-fit:cover;display:block}
+.real-reward__img--badges{background:radial-gradient(ellipse at 50% 40%,#FBF3E3,#EFE3CC)}
+.real-reward__img--badges img{object-fit:contain;padding:0 .5rem}
+.real-reward__img--book{background:radial-gradient(ellipse at 50% 35%,#EEF3E8,#DCE6D3)}
+.real-reward__img--book img{object-fit:contain;padding:1.25rem 0 .5rem}
+.real-reward figcaption{padding:1.4rem 1.5rem 1.6rem}
+.real-reward h3{font-family:'Lora',serif;font-size:1.25rem;color:#2A482E;margin:0 0 .5rem}
+.real-reward p{margin:0;color:var(--color-text-light,#5b6b5d);line-height:1.6;font-size:.98rem}
+@media (max-width:900px){.real-rewards{grid-template-columns:1fr;max-width:480px}}
+
+/* Wilda s dopisem (akvarel) – nahrazuje Wildu s truhlou */
+.wilda-desktop-columns{margin-top:1.5rem}
+.wilda-mascot-img[src="wilda_dopis.webp"]{max-width:340px;margin-top:0;margin-bottom:0}
+.wilda-visual-mobile .wilda-mascot-img[src="wilda_dopis.webp"]{max-width:240px}

@@ -2851,8 +2851,6 @@ input:disabled+.slider {
         margin-bottom: 2rem;
     }
 
-    #audience 
-
     /* How Section Mobile */
     .how-desktop-only {
         display: none !important;
@@ -3469,3 +3467,8 @@ input:disabled+.slider {
 
 /* Nové akvarelové ilustrace (jednotný styl, prosinec 2026) */
 .how-icon{height:220px}
+
+/* Jak to funguje – 4 kroky (prosinec 2026) */
+.how-desktop-only.grid--4{grid-template-columns:repeat(4,1fr) !important;gap:2rem}
+.how-desktop-only.grid--4 .how-icon{height:190px}
+.how-desktop-only.grid--4 .how-path-line{top:95px;width:92%;max-width:1200px}

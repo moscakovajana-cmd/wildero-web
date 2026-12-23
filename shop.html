@@ -165,15 +165,16 @@
                     <div class="shop-shipping__item">
                         <span class="shop-shipping__icon">🚚</span>
                         <div>
-                            <strong>Doprava od 79 Kč</strong>
+                            <strong id="shipping-from-text">Doprava od 79 Kč</strong>
                             <span>Česká pošta / zásilkovna</span>
                         </div>
                     </div>
-                    <div class="shop-shipping__item">
+                    <!-- Hranice se nastavuje v administraci e-shopu -->
+                    <div class="shop-shipping__item" id="free-shipping-item" hidden style="display:none;">
                         <span class="shop-shipping__icon">📦</span>
                         <div>
-                            <strong>Zdarma od 599 Kč</strong>
-                            <span>Doprava zdarma při nákupu nad 599 Kč</span>
+                            <strong id="free-shipping-title"></strong>
+                            <span>Počítá se z ceny zboží v košíku</span>
                         </div>
                     </div>
 
@@ -366,7 +367,7 @@
     <!-- Supabase pro dynamický obsah eshopu -->
     <script src="supabase.min.js"></script>
     <script src="script.js"></script>
-    <script src="shop.js?v=6"></script>
+    <script src="shop.js?v=7"></script>
 </body>
 
 </html>

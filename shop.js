@@ -164,13 +164,53 @@ function renderCart() {
         cartTotalPrice.textContent = `${total} Kč`;
 
         // Shipping note
-        if (total >= 599) {
+        const freeFrom = SHIPPING?.free_shipping_from ?? null;
+        if (freeFrom === null) {
+            cartShippingNote.textContent = '';
+        } else if (total >= freeFrom) {
             cartShippingNote.textContent = '🌲 Doprava zdarma!';
         } else {
-            const remaining = 599 - total;
-            cartShippingNote.textContent = `Přidejte zboží za ${remaining} Kč a máte dopravu zdarma.`;
+            cartShippingNote.textContent = `Přidejte zboží za ${freeFrom - total} Kč a máte dopravu zdarma.`;
         }
     }
+}
+
+// ---------- Doprava (ceník z administrace, tabulka shop_settings) ----------
+let SHIPPING = null; // null = ceník se nenačetl, platí ceny z HTML a doprava zdarma se neslibuje
+
+async function loadShipping() {
+    const { data, error } = await supabaseClient.from('shop_settings').select('*').single();
+    if (error) {
+        console.error('Ceník dopravy se nepodařilo načíst:', error);
+        return;
+    }
+    SHIPPING = data;
+
+    const names = { zasilkovna: 'Zásilkovna', posta: 'Česká pošta', osobni: 'Osobní předání' };
+    document.querySelectorAll('#cust-shipping option').forEach(option => {
+        const price = data[`price_${option.value}`];
+        option.dataset.price = price;
+        option.textContent = `${names[option.value]} (${price} Kč)`;
+    });
+
+    const fromText = document.getElementById('shipping-from-text');
+    if (fromText) fromText.textContent = `Doprava od ${Math.min(data.price_zasilkovna, data.price_posta)} Kč`;
+    const freeItem = document.getElementById('free-shipping-item');
+    if (freeItem) {
+        const on = data.free_shipping_from !== null;
+        freeItem.hidden = !on;
+        freeItem.style.display = on ? '' : 'none';
+        if (on) document.getElementById('free-shipping-title').textContent = `Doprava zdarma od ${data.free_shipping_from} Kč`;
+    }
+    renderCart();
+    updateOrderSummary();
+}
+
+function getShippingCost(itemsTotal) {
+    const freeFrom = SHIPPING?.free_shipping_from ?? null;
+    if (freeFrom !== null && itemsTotal >= freeFrom) return 0;
+    const select = document.getElementById('cust-shipping');
+    return parseInt(select?.options[select.selectedIndex]?.dataset.price || '79', 10);
 }
 
 // ---------- Checkout Navigation ----------
@@ -222,9 +262,7 @@ function updateOrderSummary() {
         return sum + (PRODUCTS[id]?.price || 0) * qty;
     }, 0);
 
-    const shippingSelect = document.getElementById('cust-shipping');
-    const selectedOption = shippingSelect?.options[shippingSelect.selectedIndex];
-    const shippingCost = parseInt(selectedOption?.dataset.price || '79', 10);
+    const shippingCost = getShippingCost(itemsTotal);
     const grandTotal = itemsTotal + shippingCost;
 
     const el = (id) => document.getElementById(id);
@@ -279,9 +317,6 @@ async function submitOrder(e) {
     btnSubmit.disabled = true;
     btnSubmit.innerText = 'Odesílám...';
     
-    const shippingSelect = document.getElementById('cust-shipping');
-    const selectedShipping = shippingSelect?.options[shippingSelect.selectedIndex];
-    const shippingCost = parseInt(selectedShipping?.dataset.price || '79', 10);
     const paymentMethod = document.getElementById('cust-payment')?.value || 'dobirka';
 
     const currentOrderItems = Object.entries(cart).map(([id, qty]) => {
@@ -294,8 +329,19 @@ async function submitOrder(e) {
     });
     
     const itemsTotal = currentOrderItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+    // Kdyby se ceník dopravy mezitím změnil, zákazník nejdřív uvidí novou cenu
+    const shownShipping = getShippingCost(itemsTotal);
+    await loadShipping();
+    const shippingCost = getShippingCost(itemsTotal);
+    if (shippingCost !== shownShipping) {
+        alert('Cena dopravy se právě změnila. Zkontrolujte prosím celkovou cenu a objednávku odešlete znovu.');
+        btnSubmit.disabled = false;
+        btnSubmit.innerText = originalText;
+        return;
+    }
     const totalPrice = itemsTotal + shippingCost;
-    
+
     try {
         // Vyčistíme položky a ujistíme se, že jsou to čisté objekty
         const finalItems = Object.entries(cart).map(([id, qty]) => {
@@ -676,6 +722,7 @@ document.getElementById('modal-next')?.addEventListener('click', () => {
 
 // ---------- INIT ----------
 loadShop();
+loadShipping();
 
 // Check for GoPay redirect return
 window.addEventListener('DOMContentLoaded', () => {

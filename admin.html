@@ -227,20 +227,34 @@
         <div id="shipping" class="admin-section">
             <div class="admin-header">
                 <h1 class="title">Doprava a Integrace</h1>
-                <button class="btn btn-primary">Uložit změny v ceníku</button>
+                <button class="btn btn-primary" type="submit" form="shipping-form" id="shipping-save">Uložit změny v ceníku</button>
             </div>
             
-            <div class="card">
+            <form class="card" id="shipping-form" onsubmit="saveShipping(event)">
                 <h2 class="card-title">Ceník dopravy pro zákazníky</h2>
                 <div class="form-row">
-                    <label class="form-label">Doprava ZDARMA od:</label>
-                    <input type="number" class="form-input" value="599"> <span style="font-weight:600;">Kč</span>
+                    <label class="form-label" for="ship-free-on">Nabízet dopravu zdarma</label>
+                    <input type="checkbox" id="ship-free-on" style="width:20px;height:20px;" onchange="toggleFreeShipping()">
+                </div>
+                <div class="form-row" id="ship-free-row">
+                    <label class="form-label" for="ship-free">Doprava ZDARMA od:</label>
+                    <input type="number" class="form-input" id="ship-free" min="1" max="100000" step="1"> <span style="font-weight:600;">Kč</span>
                 </div>
                 <div class="form-row">
-                    <label class="form-label">Cena - Zásilkovna:</label>
-                    <input type="number" class="form-input" value="79"> <span style="font-weight:600;">Kč</span>
+                    <label class="form-label" for="ship-zasilkovna">Cena - Zásilkovna:</label>
+                    <input type="number" class="form-input" id="ship-zasilkovna" min="0" max="10000" step="1" required> <span style="font-weight:600;">Kč</span>
                 </div>
-            </div>
+                <div class="form-row">
+                    <label class="form-label" for="ship-posta">Cena - Česká pošta:</label>
+                    <input type="number" class="form-input" id="ship-posta" min="0" max="10000" step="1" required> <span style="font-weight:600;">Kč</span>
+                </div>
+                <div class="form-row">
+                    <label class="form-label" for="ship-osobni">Cena - Osobní předání:</label>
+                    <input type="number" class="form-input" id="ship-osobni" min="0" max="10000" step="1" required> <span style="font-weight:600;">Kč</span>
+                </div>
+                <p id="shipping-status" role="status" style="min-height:1.4em;margin:0.5rem 0 0;font-weight:600;color:#64748b;"></p>
+                <p style="color:#64748b;font-size:0.9rem;margin:0;">Počítá se z ceny zboží bez dopravy a platí pro všechny způsoby doručení. Změna se v e-shopu projeví hned.</p>
+            </form>
 
             <h2 class="card-title" style="margin-top: 3rem; margin-bottom: 2rem;">Napojení na dopravce (API)</h2>
             <div class="integrations">
@@ -473,6 +487,53 @@
         if(tabId === 'orders') loadOrders();
         if(tabId === 'emails') loadEmails();
         if(tabId === 'expeditions') loadExpeditions();
+        if(tabId === 'shipping') loadShipping();
+    }
+
+    // --- Ceník dopravy (tabulka shop_settings, stejné hodnoty používá e-shop i výpočet objednávky) ---
+    const byId = (id) => document.getElementById(id);
+
+    function shippingStatus(text, ok) {
+        byId('shipping-status').textContent = text;
+        byId('shipping-status').style.color = ok ? '#166534' : '#ef4444';
+    }
+
+    function toggleFreeShipping() {
+        const on = byId('ship-free-on').checked;
+        byId('ship-free-row').style.display = on ? '' : 'none';
+        byId('ship-free').required = on;
+        byId('ship-free').disabled = !on;
+        if (on && !byId('ship-free').value) byId('ship-free').value = 599;
+    }
+
+    async function loadShipping() {
+        byId('shipping-save').disabled = true;
+        const { data, error } = await window.supabase.from('shop_settings').select('*').single();
+        if (error) return shippingStatus('Ceník se nepodařilo načíst: ' + error.message, false);
+        byId('ship-free-on').checked = data.free_shipping_from !== null;
+        byId('ship-free').value = data.free_shipping_from ?? '';
+        byId('ship-zasilkovna').value = data.price_zasilkovna;
+        byId('ship-posta').value = data.price_posta;
+        byId('ship-osobni').value = data.price_osobni;
+        toggleFreeShipping();
+        shippingStatus('', true);
+        byId('shipping-save').disabled = false;
+    }
+
+    async function saveShipping(e) {
+        e.preventDefault();
+        const num = (id) => parseInt(byId(id).value, 10);
+        byId('shipping-save').disabled = true;
+        const { data, error } = await window.supabase.from('shop_settings').update({
+            free_shipping_from: byId('ship-free-on').checked ? num('ship-free') : null,
+            price_zasilkovna: num('ship-zasilkovna'),
+            price_posta: num('ship-posta'),
+            price_osobni: num('ship-osobni'),
+            updated_at: new Date().toISOString(),
+        }).eq('id', true).select();
+        byId('shipping-save').disabled = false;
+        if (error || !data?.length) return shippingStatus('Uložení se nepovedlo' + (error ? ': ' + error.message : '. Přihlaste se prosím znovu.'), false);
+        shippingStatus('Uloženo, v e-shopu to platí hned.', true);
     }
 
     async function loadOrders() {

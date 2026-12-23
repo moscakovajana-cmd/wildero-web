@@ -5,3 +5,4 @@
 wrangler.jsonc
 cf-worker.js
 *.sql
+vercel.json

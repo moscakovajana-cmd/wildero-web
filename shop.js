@@ -256,7 +256,7 @@ function togglePacketaWidget() {
             
             // Zobrazení v UI
             const infoDiv = document.getElementById('packeta-point-info');
-            infoDiv.innerHTML = `<strong>Vybráno:</strong> ${point.name} (${point.id})`;
+            infoDiv.textContent = `Vybráno: ${point.name} (${point.id})`;
             infoDiv.style.display = 'block';
         }
     }, { country: "cz", language: "cs" });
@@ -451,34 +451,38 @@ document.querySelector('.shop-btn-scroll')?.addEventListener('click', (e) => {
     }
 });
 
+// Karty „Balíčky výprav“ prodávají skutečný produkt z databáze. Když zrovna není v nabídce,
+// tlačítko se vypne (objednávka by jinak skončila chybou).
+const PACKAGES = { 'balicek-start': 'startovni balicek', 'balicek-rodina': 'rodinny balicek' };
+
+function linkPackages(products) {
+    Object.entries(PACKAGES).forEach(([key, name]) => {
+        const btn = document.querySelector(`.shop-package button[onclick*="${key}"]`);
+        if (!btn) return;
+        const product = products.find(p => slugify(p.title).startsWith(name));
+        if (product) {
+            btn.setAttribute('onclick', `addToCart('${product.id}')`);
+            const price = btn.parentElement.querySelector('.shop-package__price');
+            if (price && price.lastChild) price.lastChild.textContent = ` ${product.price} Kč`;
+        } else {
+            btn.disabled = true;
+            btn.style.opacity = '0.55';
+            btn.style.cursor = 'default';
+            btn.textContent = 'Připravujeme';
+        }
+    });
+    // z košíku zmizí to, co už v nabídce není
+    Object.keys(cart).forEach(id => { if (!PRODUCTS[id]) delete cart[id]; });
+    saveCart();
+}
+
 // ---------- Load Shop from Supabase ----------
 async function loadShop() {
     try {
         const { data, error } = await supabaseClient.from('products').select('*').eq('status', 'active').order('created_at', { ascending: true });
         if (error) throw error;
         
-        PRODUCTS = {
-            'balicek-start': {
-                name: 'Startovní balíček',
-                price: 299,
-                img: 'reward_new_1.png',
-                desc: 'Pro první výpravu. Sešit + nálepky + 3 odznaky.',
-                fullDesc: 'Pro první výpravu. Sešit + nálepky + 3 odznaky.',
-                cat: 'balicky',
-                stock: 100,
-                images: ['reward_new_1.png']
-            },
-            'balicek-rodina': {
-                name: 'Rodinný balíček',
-                price: 549,
-                img: 'reward_new_2.png',
-                desc: 'Pro celou rodinu na celé léto. 2× sešit + 2× nálepky + omalovánky + 6 odznaků.',
-                fullDesc: 'Pro celou rodinu na celé léto. 2× sešit + 2× nálepky + omalovánky + 6 odznaků.',
-                cat: 'balicky',
-                stock: 100,
-                images: ['reward_new_2.png']
-            }
-        };
+        PRODUCTS = {};
         const grid = document.getElementById('shop-grid');
         grid.innerHTML = '';
         
@@ -533,6 +537,7 @@ async function loadShop() {
             grid.appendChild(article);
         });
         
+        linkPackages(data);
         initFilters(); // Musíme reinicializovat filtry po vytvoření DOM
         renderCart();  // Re-render košíku, protože tam může být staré ID
     } catch (err) {
@@ -692,12 +697,12 @@ window.addEventListener('DOMContentLoaded', () => {
                         <polyline points="22 4 12 14.01 9 11.01"></polyline>
                     </svg>
                 </div>
-                <h3 style="color:var(--color-primary);">Platba byla úspěšná!</h3>
-                <p style="font-size:0.9rem; margin-bottom:1.5rem;">Děkujeme za objednávku. Potvrzení vám brzy přijde na e-mail.</p>
+                <h3 style="color:var(--color-primary);">Děkujeme za objednávku!</h3>
+                <p style="font-size:0.9rem; margin-bottom:1.5rem;">Jakmile GoPay platbu potvrdí, pošleme vám potvrzení na e-mail. Pokud jste platbu zrušili nebo e-mail nepřijde, napište nám na ahoj@wildero.cz.</p>
                 <button class="btn btn--secondary" onclick="closeCart(); resetCartUI(); window.history.replaceState({}, '', 'shop.html');">Zavřít</button>
             `;
         }
         const drawerTitle = document.querySelector('.cart-drawer__title');
-        if (drawerTitle) drawerTitle.innerText = 'Vše v pořádku!';
+        if (drawerTitle) drawerTitle.innerText = 'Objednávka přijata';
     }
 });

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -411,11 +413,15 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.min.js"></script>
 <script>
     const supabaseUrl = 'https://ttwyryduxqfssyetqhxw.supabase.co';
     const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0d3lyeWR1eHFmc3N5ZXRxaHh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ1MzU1ODcsImV4cCI6MjA4MDExMTU4N30.FvW-ejXi8XC4juPYKZkW2lS0CL6ui8bmP9mJblxGvp8';
     window.supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+    // Vše z databáze se do stránky vkládá jen jako text. Jméno v objednávce píše kdokoli,
+    // bez toho by v něm mohl poslat škodlivý kód přímo do administrace.
+    const esc = (v) => String(v ?? '').replace(/[&<>"'`]/g, (c) => '&#' + c.charCodeAt(0) + ';');
 
     // --- Přihlášení: administrace je přístupná jen účtu s rolí admin ---
     async function showAdminIfAllowed() {
@@ -491,17 +497,18 @@
                 <tr>
                     <td>
                         <div style="font-weight: 700; font-size: 0.85rem;">${date}</div>
-                        <div style="font-size: 0.75rem; color: #64748b;">Číslo: ${o.order_number || o.id.substring(0,8)}</div>
+                        <div style="font-size: 0.75rem; color: #64748b;">Číslo: ${esc(o.order_number || o.id.substring(0,8))}</div>
                     </td>
                     <td>
-                        <div style="font-weight: 600;">${o.customer_name}</div>
-                        <div style="font-size: 0.8rem; color: #64748b;">${o.customer_email}</div>
+                        <div style="font-weight: 600;">${esc(o.customer_name)}</div>
+                        <div style="font-size: 0.8rem; color: #64748b;">${esc(o.customer_email)}</div>
                     </td>
                     <td style="font-size: 0.85rem;">${itemsCount} položek</td>
-                    <td style="font-weight: 700; color: var(--color-primary);">${o.total_price} Kč</td>
+                    <td style="font-weight: 700; color: var(--color-primary);">${esc(o.total_price)} Kč</td>
                     <td>
-                        <select onchange="changeOrderStatus('${o.id}', this.value)" style="width: auto; padding: 0.3rem 0.6rem; font-size: 0.8rem; height: auto;">
+                        <select onchange="changeOrderStatus('${esc(o.id)}', this.value)" style="width: auto; padding: 0.3rem 0.6rem; font-size: 0.8rem; height: auto;">
                             <option value="new" ${o.status === 'new' ? 'selected' : ''}>Nová</option>
+                            <option value="paid" ${o.status === 'paid' ? 'selected' : ''}>Zaplaceno</option>
                             <option value="processing" ${o.status === 'processing' ? 'selected' : ''}>Zpracovává se</option>
                             <option value="shipped" ${o.status === 'shipped' ? 'selected' : ''}>Odesláno</option>
                             <option value="completed" ${o.status === 'completed' ? 'selected' : ''}>Hotovo</option>
@@ -509,14 +516,14 @@
                         </select>
                     </td>
                     <td>
-                        <button class="btn" style="background: #f1f5f9; padding: 0.4rem 0.8rem; font-size: 0.75rem;" onclick="viewOrderDetails('${o.id}')">Detail</button>
+                        <button class="btn" style="background: #f1f5f9; padding: 0.4rem 0.8rem; font-size: 0.75rem;" onclick="viewOrderDetails('${esc(o.id)}')">Detail</button>
                     </td>
                 </tr>
                 `;
             }).join('');
         } catch (e) {
             console.error(e);
-            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #ef4444; padding: 2rem;">Chyba: ' + e.message + '</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #ef4444; padding: 2rem;">Chyba: ' + esc(e.message) + '</td></tr>';
         }
     }
 
@@ -539,8 +546,8 @@
         
         let itemsHtml = (order.items || []).map(i => `
             <tr>
-                <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">${i.name}</td>
-                <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">${i.qty} ks</td>
+                <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">${esc(i.name)}</td>
+                <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">${esc(i.qty)} ks</td>
                 <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 600;">${i.price * i.qty} Kč</td>
             </tr>
         `).join('');
@@ -549,14 +556,14 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1.5rem;">
                 <div>
                     <h3 style="margin-bottom: 0.5rem; color: var(--color-primary); font-size: 1rem;">Zákazník</h3>
-                    <div><strong>${order.customer_name}</strong></div>
-                    <div><a href="mailto:${order.customer_email}" style="color: #0ea5e9;">${order.customer_email}</a></div>
-                    <div>${order.customer_phone || ''}</div>
+                    <div><strong>${esc(order.customer_name)}</strong></div>
+                    <div><a href="mailto:${esc(order.customer_email)}" style="color: #0ea5e9;">${esc(order.customer_email)}</a></div>
+                    <div>${esc(order.customer_phone || '')}</div>
                 </div>
                 <div>
                     <h3 style="margin-bottom: 0.5rem; color: var(--color-primary); font-size: 1rem;">Doprava a Adresa</h3>
-                    <div style="margin-bottom: 0.5rem;"><span style="background: #f1f5f9; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600; font-size: 0.8rem;">${order.delivery_method}</span></div>
-                    <div style="white-space: pre-wrap; font-family: monospace; background: #f8fafc; padding: 0.8rem; border-radius: 6px; border: 1px solid #e2e8f0;">${order.address}</div>
+                    <div style="margin-bottom: 0.5rem;"><span style="background: #f1f5f9; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600; font-size: 0.8rem;">${esc(order.delivery_method)}</span></div>
+                    <div style="white-space: pre-wrap; font-family: monospace; background: #f8fafc; padding: 0.8rem; border-radius: 6px; border: 1px solid #e2e8f0;">${esc(order.address)}</div>
                 </div>
             </div>
             
@@ -569,7 +576,7 @@
                 </tr>
                 <tr>
                     <td colspan="2" style="padding: 0.5rem; text-align: right; font-weight: 700; font-size: 1.1rem;">Celkem:</td>
-                    <td style="padding: 0.5rem; text-align: right; font-weight: 700; font-size: 1.1rem; color: var(--color-primary);">${order.total_price} Kč</td>
+                    <td style="padding: 0.5rem; text-align: right; font-weight: 700; font-size: 1.1rem; color: var(--color-primary);">${esc(order.total_price)} Kč</td>
                 </tr>
             </table>
         `;
@@ -597,20 +604,20 @@
 
             tbody.innerHTML = currentProducts.map(p => `
                 <tr>
-                    <td><strong>${p.title}</strong></td>
-                    <td>${p.category || '-'}</td>
-                    <td>${p.price} Kč</td>
-                    <td>${p.stock} ks</td>
+                    <td><strong>${esc(p.title)}</strong></td>
+                    <td>${esc(p.category || '-')}</td>
+                    <td>${esc(p.price)} Kč</td>
+                    <td>${esc(p.stock)} ks</td>
                     <td><span class="status ${p.status === 'active' ? 'active' : 'inactive'}">${p.status === 'active' ? 'Aktivní' : 'Skryto'}</span></td>
                     <td style="display: flex; gap: 0.75rem;">
-                        <a href="javascript:void(0)" onclick="openEditModal('${p.id}')" style="color: var(--color-primary); font-weight:600; text-decoration: none;">Upravit</a>
-                        <a href="javascript:void(0)" onclick="deleteProduct('${p.id}')" style="color: #ef4444; font-weight:600; text-decoration: none;">Smazat</a>
+                        <a href="javascript:void(0)" onclick="openEditModal('${esc(p.id)}')" style="color: var(--color-primary); font-weight:600; text-decoration: none;">Upravit</a>
+                        <a href="javascript:void(0)" onclick="deleteProduct('${esc(p.id)}')" style="color: #ef4444; font-weight:600; text-decoration: none;">Smazat</a>
                     </td>
                 </tr>
             `).join('');
         } catch (e) {
             console.error(e);
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #ef4444; padding: 2rem;">Chyba při stahování: ${e.message}.<br><span style="font-size:0.9rem; color:#64748b; margin-top:0.5rem; display:block;">Pravděpodobně v Supabase ještě <strong>nemáte vytvořenou tabulku "products"</strong> s povolenými RLS pravidly.</span></td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #ef4444; padding: 2rem;">Chyba při stahování: ${esc(e.message)}.<br><span style="font-size:0.9rem; color:#64748b; margin-top:0.5rem; display:block;">Pravděpodobně v Supabase ještě <strong>nemáte vytvořenou tabulku "products"</strong> s povolenými RLS pravidly.</span></td></tr>`;
         }
     }
 
@@ -757,17 +764,17 @@
                 const attachCount = Array.isArray(e.email_attachments) ? e.email_attachments.length : 0;
                 return `
                 <tr>
-                    <td><strong>${e.title}</strong></td>
+                    <td><strong>${esc(e.title)}</strong></td>
                     <td><span class="status ${attachCount > 0 ? 'active' : 'inactive'}">${attachCount} souborů</span></td>
                     <td>
-                        <button class="btn" style="background: #f1f5f9; padding: 0.4rem 0.8rem; font-size: 0.75rem;" onclick="openExpeditionModal('${e.id}')">Spravovat přílohy</button>
+                        <button class="btn" style="background: #f1f5f9; padding: 0.4rem 0.8rem; font-size: 0.75rem;" onclick="openExpeditionModal('${esc(e.id)}')">Spravovat přílohy</button>
                     </td>
                 </tr>
                 `;
             }).join('');
         } catch (e) {
             console.error(e);
-            tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #ef4444; padding: 2rem;">Chyba: ' + e.message + '</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #ef4444; padding: 2rem;">Chyba: ' + esc(e.message) + '</td></tr>';
         }
     }
 
@@ -868,18 +875,18 @@ ${error.message}`);
                 const attachCount = Array.isArray(e.default_attachments) ? e.default_attachments.length : 0;
                 return `
                 <tr>
-                    <td><strong>${e.id}</strong></td>
-                    <td>${e.subject}</td>
+                    <td><strong>${esc(e.id)}</strong></td>
+                    <td>${esc(e.subject)}</td>
                     <td><span class="status ${attachCount > 0 ? 'active' : 'inactive'}">${attachCount} souborů</span></td>
                     <td>
-                        <button class="btn" style="background: #f1f5f9; padding: 0.4rem 0.8rem; font-size: 0.75rem;" onclick="openEmailModal('${e.id}')">Upravit</button>
+                        <button class="btn" style="background: #f1f5f9; padding: 0.4rem 0.8rem; font-size: 0.75rem;" onclick="openEmailModal('${esc(e.id)}')">Upravit</button>
                     </td>
                 </tr>
                 `;
             }).join('');
         } catch (e) {
             console.error(e);
-            tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #ef4444; padding: 2rem;">Chyba: ' + e.message + '</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #ef4444; padding: 2rem;">Chyba: ' + esc(e.message) + '</td></tr>';
         }
     }
 

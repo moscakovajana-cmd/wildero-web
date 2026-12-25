@@ -114,6 +114,18 @@ h1.section__title { text-align: center !important; }
 .product-modal__title { color: var(--tmava); }
 .shop-card__btn.added { background: #305417; }
 
+/* E-shop už brzy */
+.brzy { padding-top: calc(var(--header-height) + 1.5rem); padding-bottom: 2rem; text-align: center; }
+.brzy__wilda { width: 170px; height: auto; margin: 0 auto 18px; }
+.brzy h1 { text-wrap: balance; }
+.brzy__text { font-size: 1.25rem; line-height: 1.45; font-weight: 700; color: var(--text); margin: 0 auto; max-width: 480px; text-wrap: balance; }
+.brzy__veci { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 820px; margin: 28px auto 34px; }
+.brzy__obrazek { --v: clamp(92px, 19vw, 190px); height: var(--v); display: flex; align-items: center; justify-content: center; }
+.brzy__obrazek img { width: 100%; height: auto; max-height: var(--v); object-fit: contain; }
+.brzy__obrazek--sesit img { width: auto; height: var(--v); }
+.brzy__veci h2 { font-size: clamp(16px, 2.6vw, 24px); line-height: 1.15; margin: 10px 0 0; text-wrap: balance; }
+.brzy__tlacitka { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
+
 /* Les a patička */
 .pas-lesa { height: clamp(150px, 20vw, 270px); background: url('uvod_les_siroky.webp') 50% 58% / cover no-repeat; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48%, #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 48%, #000 70%, transparent); }
 .paticka { padding: 6px 12px 34px; text-align: center; font-weight: 700; }

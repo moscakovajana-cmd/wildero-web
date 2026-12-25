@@ -746,7 +746,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <h3 style="color:var(--color-primary);">Děkujeme za objednávku!</h3>
                 <p style="font-size:0.9rem; margin-bottom:1.5rem;">Jakmile GoPay platbu potvrdí, pošleme vám potvrzení na e-mail. Pokud jste platbu zrušili nebo e-mail nepřijde, napište nám na ahoj@wildero.cz.</p>
-                <button class="btn btn--secondary" onclick="closeCart(); resetCartUI(); window.history.replaceState({}, '', 'shop.html');">Zavřít</button>
+                <button class="btn btn--secondary" onclick="closeCart(); resetCartUI(); window.history.replaceState({}, '', window.location.pathname);">Zavřít</button>
             `;
         }
         const drawerTitle = document.querySelector('.cart-drawer__title');

@@ -69,9 +69,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tmava); outline
 .ukol { position: relative; margin-top: 64px; padding: 0 20px 50px; text-align: center; overflow: hidden; }
 .ukol__les { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; opacity: .9; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 72%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 72%, transparent); }
 .ukol__text, .telefon { position: relative; }
-.ukol .popis { display: none; }
 .telefon { margin: 34px auto 0; width: 252px; height: 478px; border: 8px solid var(--tmava); border-radius: 38px; overflow: hidden; background: #FDFBF6; box-shadow: 0 18px 40px rgba(48, 84, 23, .22); }
 .telefon img { width: 100%; height: auto; margin-top: 8px; }
+
+.ukol { padding-left: 0; padding-right: 0; }
+.ukol__text { padding: 0 24px; }
+.ukol .popis { margin-left: auto; margin-right: auto; max-width: 330px; }
+.telefony { position: relative; z-index: 2; display: flex; gap: 18px; padding: 26px calc(50% - 126px) 30px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.telefony::-webkit-scrollbar { display: none; }
+.telefony li { flex: 0 0 252px; scroll-snap-align: center; }
+.telefony .telefon { margin: 0; }
+.telefony p { margin-top: 16px; font-size: 19px; font-weight: 800; color: var(--tmava); }
 
 /* Wilda */
 .wilda { padding: 56px 24px 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -101,7 +109,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tmava); outline
 .paticka a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .paticka p { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--text); }
 
-@media (max-width: 759.98px) { .jen-pc { display: none !important; } }
+@media (max-width: 759.98px) { .ukol__obsah { padding: 0; } .telefony { padding-left: 24px; padding-right: 24px; } .telefony li:first-child { scroll-snap-align: start; scroll-margin-left: 24px; } .telefony li:last-child { scroll-snap-align: end; scroll-margin-right: 24px; } .jen-pc { display: none !important; } }
 
 /* Tablet a počítač: --u je jeden pixel návrhu šířky 1440 */
 @media (min-width: 760px) {
@@ -140,9 +148,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--tmava); outline
     .ukol__les { object-position: 50% 50%; opacity: .7; }
     .ukol::before { content: ""; position: absolute; z-index: 1; left: calc(50% - var(--u) * 760); top: 0; width: calc(var(--u) * 860); height: 100%; background: radial-gradient(closest-side, rgba(251, 249, 244, .92), rgba(251, 249, 244, .8) 45%, rgba(251, 249, 244, 0)); }
     .ukol__obsah { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; }
-    .ukol__text { padding-left: calc(var(--u) * 60); }
-    .ukol .popis { display: block; max-width: max(280px, calc(var(--u) * 410)); font-weight: 700; color: var(--tmava); text-wrap: wrap; }
-    .telefon { margin: 0 calc(var(--u) * 150) 0 0; width: max(252px, calc(var(--u) * 316)); height: max(486px, calc(var(--u) * 610)); border-width: 10px; border-radius: 46px; }
+    .ukol__obsah { gap: calc(var(--u) * 40); }
+    .ukol__text { flex: 1; padding: 0; }
+    .ukol .popis { margin-left: 0; max-width: max(250px, calc(var(--u) * 440)); font-weight: 700; color: var(--tmava); text-wrap: pretty; }
+    .telefony { flex: none; gap: calc(var(--u) * 34); padding: 0; overflow: visible; text-align: center; }
+    .telefony li { flex: none; }
+    .telefony li:last-child { margin-top: calc(var(--u) * 56); }
+    .telefony p { font-size: max(16px, calc(var(--u) * 21)); }
+    .telefony .telefon { width: max(190px, calc(var(--u) * 290)); height: max(367px, calc(var(--u) * 560)); border-width: max(7px, calc(var(--u) * 10)); border-radius: max(32px, calc(var(--u) * 44)); }
 
     .prokoho { padding-top: calc(var(--u) * 70); }
     .cast__hlava { padding-bottom: calc(var(--u) * 40); }

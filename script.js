@@ -18,7 +18,8 @@ if (toggleBtn && mobileMenu) {
     toggleBtn.addEventListener('click', () => {
         mobileMenu.classList.toggle('open');
         nav.classList.toggle('open');
-        toggleBtn.classList.toggle('open');
+        const isOpen = toggleBtn.classList.toggle('open');
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
     });
 }
 
@@ -54,7 +55,10 @@ navLinks.forEach(link => {
         if (window.innerWidth <= 900) {
             nav.classList.remove('open');
             if (mobileMenu) mobileMenu.classList.remove('open');
-            if (toggleBtn) toggleBtn.classList.remove('open');
+            if (toggleBtn) {
+                toggleBtn.classList.remove('open');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+            }
         }
     });
 });
@@ -120,13 +124,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function showCookieBanner() {
+        // Úvodní stránka má kratší text, aby lišta nezakrývala nadpis a tlačítko
+        const cookieText = document.body.classList.contains('uvodni')
+            ? 'Používáme cookies, aby web fungoval a mohli jsme ho zlepšovat.'
+            : `<strong>Používáme cookies</strong> 🍪<br>
+                        Aby Wildero fungovalo správně a mohli jsme ho zlepšovat, potřebujeme ukládat malé soubory cookies.`;
+
         // Inject HTML
         const bannerHTML = `
             <div class="cookie-banner" id="cookie-banner">
                 <div class="cookie-content">
                     <div class="cookie-text">
-                        <strong>Používáme cookies</strong> 🍪<br>
-                        Aby Wildero fungovalo správně a mohli jsme ho zlepšovat, potřebujeme ukládat malé soubory cookies.
+                        ${cookieText}
                     </div>
                     <div class="cookie-actions">
                         <button class="btn--cookie btn--cookie-secondary" id="cookie-settings-btn">Nastavení</button>

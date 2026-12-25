@@ -7,484 +7,223 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
     <link rel="apple-touch-icon" href="logo_new.png">
-    <title>Wildero - Dobrodružství začíná venku</title>
-    <meta name="description"
-        content="Wildero je aplikace, která motivuje k pohybu v přírodě pomocí výprav, úkolů a odměn.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400..700;1,400..700&family=Caveat:wght@600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <title>Wildero – Každá cesta může být výpravou</title>
+    <meta name="description" content="Wildero pomáhá proměnit obyčejnou cestu ve společný zážitek. Vyberete si výpravu a vyrazíte do lesa, do parku nebo na louku. Čtyři výpravy jsou zdarma.">
+    <meta name="theme-color" content="#FBF9F4">
+    <link rel="preload" as="font" type="font/woff2" href="nunito-latin-wght-normal.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="nunito-latin-ext-wght-normal.woff2" crossorigin>
+    <link rel="preload" as="image" href="uvod_mobil.webp" media="(max-width: 759.98px)">
+    <link rel="preload" as="image" href="uvod_pocitac.webp" media="(min-width: 760px)">
+    <link rel="stylesheet" href="uvod.css">
 
     <!-- SEO & Social -->
     <link rel="canonical" href="https://wildero.cz/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://wildero.cz/">
-    <meta property="og:title" content="Wildero - Dobrodružství začíná venku">
-    <meta property="og:description"
-        content="Wildero je aplikace, která motivuje k pohybu v přírodě pomocí výprav, úkolů a odměn.">
-    <meta property="og:image" content="https://wildero.cz/hero_v7.jpg">
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://wildero.cz/">
-    <meta property="twitter:title" content="Wildero - Dobrodružství začíná venku">
-    <meta property="twitter:description"
-        content="Wildero je aplikace, která motivuje k pohybu v přírodě pomocí výprav, úkolů a odměn.">
-    <meta property="twitter:image" content="https://wildero.cz/hero_v7.jpg">
+    <meta property="og:title" content="Wildero – Každá cesta může být výpravou">
+    <meta property="og:description" content="Wildero pomáhá proměnit obyčejnou cestu ve společný zážitek. Vyberete si výpravu a vyrazíte do lesa, do parku nebo na louku. Čtyři výpravy jsou zdarma.">
+    <meta property="og:image" content="https://wildero.cz/uvod_sdileni.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Wildero – Každá cesta může být výpravou">
+    <meta name="twitter:description" content="Wildero pomáhá proměnit obyčejnou cestu ve společný zážitek. Vyberete si výpravu a vyrazíte do lesa, do parku nebo na louku. Čtyři výpravy jsou zdarma.">
+    <meta name="twitter:image" content="https://wildero.cz/uvod_sdileni.jpg">
 </head>
 
-<body>
+<body class="uvodni">
+    <a href="#how" class="preskocit">Přeskočit na obsah</a>
 
-    <!-- Header -->
-    <header class="header header--home" id="main-header">
-        <div class="container header__container">
-            <!-- Logo -->
-            <a href="index.html" class="header__logo">
-                <img src="logo_new.png" alt="Wildero Logo">
-            </a>
-
-            <!-- Navigation Links -->
-            <nav class="header__nav">
-                <ul class="header__menu">
-                    <li><a href="#about" class="header__link">Co je Wildero</a></li>
-                    <li><a href="#audience" class="header__link">Pro koho je</a></li>
-                    <li><a href="#how" class="header__link">Jak funguje</a></li>
-                    <li><a href="shop.html" class="header__link">E-shop</a></li>
-                </ul>
-            </nav>
-
-            <div class="header__cta-wrapper">
-                <a href="zacit.html" class="btn btn--primary header__cta">Vyzkoušejte zdarma</a>
-                <button class="header__toggle" aria-label="Otevřít menu">
-                    <span></span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Menu Dropdown -->
-        <div class="header__mobile-menu" id="mobile-menu">
-            <ul>
-                <li><a href="#about" class="header__link">Co je Wildero</a></li>
+    <header class="header" id="main-header">
+        <nav class="header__nav sirka" aria-label="Hlavní">
+            <ul class="header__menu">
+                <li><a href="#how" class="header__link">Jak to funguje</a></li>
                 <li><a href="#audience" class="header__link">Pro koho je</a></li>
-                <li><a href="#how" class="header__link">Jak funguje</a></li>
+                <li><a href="#wilda" class="header__link">Wilda</a></li>
+                <li><a href="shop.html" class="header__link">E-shop</a></li>
+            </ul>
+        </nav>
+        <button class="header__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+        <nav class="header__mobile-menu" id="mobile-menu" aria-label="Menu">
+            <ul>
+                <li><a href="#how" class="header__link">Jak to funguje</a></li>
+                <li><a href="#audience" class="header__link">Pro koho je</a></li>
+                <li><a href="#wilda" class="header__link">Wilda</a></li>
                 <li><a href="shop.html" class="header__link">E-shop</a></li>
                 <li><a href="zacit.html" class="header__link">Vyzkoušejte zdarma</a></li>
             </ul>
-        </div>
+        </nav>
     </header>
 
     <main>
-        <!-- Hero Section - Full Image replacement -->
-        <section id="home" class="hero hero--full-image">
-
-
-            <div class="hero__image-wrapper">
-                <img src="hero_v7.jpg" alt="Wildero – Dobrodružství začíná" class="hero__bg-img">
-                <div class="container hero__overlay-content">
-                    <div class="hero__text-overlay aos">
-                        <h1 class="hero__main-title">
-                            Proměňte procházku<br>ve skvělou hru
-                        </h1>
-                        <p class="hero__main-subtitle">
-                            Nemusíte nic chystat ani plánovat. Stačí vzít telefon a&nbsp;vyrazit do přírody za dobrodružstvím.
-                        </p>
-                        
-                        <div class="hero__cta-wrapper">
-                            <a href="zacit.html" class="btn btn--primary hero__btn-new">Vyrazte za dobrodružstvím</a>
-                        </div>
-                    </div>
-                </div>
+        <section class="uvod" id="about">
+            <div class="uvod__text sirka">
+                <img class="uvod__logo" src="uvod_logo.webp" width="960" height="296" alt="Wildero">
+                <h1>Každá cesta může být&nbsp;výpravou</h1>
+                <p>Wildero pomáhá proměnit obyčejnou cestu ve&nbsp;společný zážitek.</p>
+                <a href="zacit.html" class="tlacitko" id="hero-cta">Vyzkoušejte zdarma</a>
+            </div>
+            <div class="uvod__obrazek">
+                <picture>
+                    <source media="(min-width: 760px)" srcset="uvod_pocitac.webp" width="2160" height="1290">
+                    <img src="uvod_mobil.webp" width="1014" height="1456" fetchpriority="high" alt="Kluk a holčička s batůžky jdou ruku v ruce lesní cestou">
+                </picture>
             </div>
         </section>
 
-
-        <!-- Co je Wildero - Path Storytelling -->
-        <section id="about" class="section section--about-path">
-            <div class="container">
-                <div class="about-path-header aos">
-                    <h2 class="section__title">Co je Wildero</h2>
-                    <div class="section-divider"></div>
-                    <p class="text-lead" style="margin: 1rem auto 0; max-width: 800px;">
-                        Wildero je jemný průvodce výpravami do přírody.<br>
-                        Pomáhá dát procházce směr, aniž by bralo svobodu objevovat po svém.
-                    </p>
-                </div>
-
-                <!-- Desktop Version (Path Storytelling) -->
-                <div class="about-path-content about-desktop-only">
-                    <!-- SVG Path Line for background -->
-                    <svg class="path-line-svg" viewBox="0 0 1000 1200" preserveAspectRatio="none">
-                        <path d="M500,50 Q600,200 400,350 T600,650 T400,950 T500,1150" fill="none" stroke="#385E3C" stroke-width="2" stroke-dasharray="8 12" opacity="0.25"/>
-                    </svg>
-
-                    <!-- Step 1: Text / Image -->
-                    <div class="path-step path-step--right aos">
-                        <div class="path-visual">
-                            <img src="about_1.webp" alt="Sourozenci jdou lesní cestou" class="path-image">
-                        </div>
-                        <div class="path-info">
-                            <div class="path-number" style="background-image: url('wood_slice_1.png');"></div>
-                            <div class="path-text">
-                                <h3>Výpravy, které vedou ven</h3>
-                                <p>Krátké výpravy vás zavedou do přírody za dobrodružstvím.</p>
-                            </div>
+        <section class="kroky" id="how" aria-label="Jak to funguje">
+            <ol class="rada sirka" style="margin-top: 0; margin-bottom: 0; list-style: none">
+                <li class="jen-mobil" aria-hidden="true"><svg class="cesta" viewBox="0 0 350 52" fill="none"><path d="M176 3C170 25 120 23 98 41" stroke="#B3AC96" stroke-linecap="round" stroke-width="6" stroke-dasharray="8 15"></path></svg></li>
+                <li>
+                    <div class="polozka">
+                        <div class="polozka__obrazek"><img src="uvod_krok1.webp" width="681" height="600" alt="Rodina si na lavičce vybírá výpravu" loading="lazy"></div>
+                        <div class="polozka__text">
+                            <h3>Vyberete si výpravu</h3>
+                            <p>Čtyři jsou zdarma, první trvá půl&nbsp;hodiny.</p>
                         </div>
                     </div>
-
-                    <!-- Step 2: Image / Text -->
-                    <div class="path-step path-step--left aos">
-                        <div class="path-visual">
-                            <img src="about_2.webp" alt="Rodina zkoumá stopy zvířat na lesní cestě" class="path-image">
-                        </div>
-                        <div class="path-info">
-                            <div class="path-number" style="background-image: url('wood_slice_2.png');"></div>
-                            <div class="path-text">
-                                <h3>Prostor pro vlastní objevování</h3>
-                                <p>Není to hra, kterou je potřeba dohrát. Výprava nechává prostor všimnout si věcí, které by jinak zůstaly skryté.</p>
-                            </div>
+                    <svg class="sipka jen-pc" viewBox="0 0 100 64" fill="none" aria-hidden="true"><path d="M6 40C34 -10 64 74 94 30" stroke="#B3AC96" stroke-linecap="round" stroke-width="7" stroke-dasharray="10 18"></path></svg>
+                </li>
+                <li class="jen-mobil" aria-hidden="true"><svg class="cesta" viewBox="0 0 350 44" fill="none"><path d="M100 5C130 35 220 11 248 39" stroke="#B3AC96" stroke-linecap="round" stroke-width="6" stroke-dasharray="8 15"></path></svg></li>
+                <li>
+                    <div class="polozka polozka--vpravo">
+                        <div class="polozka__obrazek"><img src="uvod_krok2.webp" width="681" height="600" alt="Rodina jde za ruce lesní cestou" loading="lazy"></div>
+                        <div class="polozka__text">
+                            <h3>Vyrazíte kamkoliv</h3>
+                            <p>Do&nbsp;lesa, do&nbsp;parku nebo na&nbsp;louku.</p>
                         </div>
                     </div>
-
-                    <!-- Step 3: Text / Image -->
-                    <div class="path-step path-step--right aos">
-                        <div class="path-visual">
-                            <img src="about_3.webp" alt="Dobrodružství v přírodě" class="path-image">
-                        </div>
-                        <div class="path-info">
-                            <div class="path-number" style="background-image: url('wood_slice_3.png');"></div>
-                            <div class="path-text">
-                                <h3>Dobrodružství nekončí v&nbsp;mobilu</h3>
-                                <p>Někdy si z&nbsp;výpravy odnesete víc než zážitek – malou stopu dobrodružství, která pokračuje i&nbsp;doma.</p>
-                            </div>
+                    <svg class="sipka jen-pc" viewBox="0 0 100 64" fill="none" aria-hidden="true"><path d="M6 30C36 74 66 -10 94 40" stroke="#B3AC96" stroke-linecap="round" stroke-width="7" stroke-dasharray="10 18"></path></svg>
+                </li>
+                <li class="jen-mobil" aria-hidden="true"><svg class="cesta" viewBox="0 0 350 44" fill="none"><path d="M250 5C220 35 130 11 102 39" stroke="#B3AC96" stroke-linecap="round" stroke-width="6" stroke-dasharray="8 15"></path></svg></li>
+                <li>
+                    <div class="polozka">
+                        <div class="polozka__obrazek"><img src="uvod_krok3.webp" width="681" height="600" alt="Rodina staví domeček z klacíků a mechu" loading="lazy"></div>
+                        <div class="polozka__text">
+                            <h3>Objevujete společně</h3>
+                            <p>Aplikace vás inspiruje, ale držet se&nbsp;jí&nbsp;nemusíte.</p>
                         </div>
                     </div>
-                </div>
+                </li>
+            </ol>
+        </section>
 
-                <!-- Mobile Version (Simplified) -->
-                <div class="about-mobile-only aos">
-                    <p class="about-mobile-text">
-                        Jemný průvodce výpravami do přírody pro děti, rodiny i&nbsp;každého, kdo chce objevovat.
-                    </p>
-                    <ul class="about-mobile-list">
-                        <li>
-                            <div class="about-mobile-icon" style="background-image: url('wood_slice_1.png');"></div>
-                            <span>Výpravy, které vedou ven</span>
-                        </li>
-                        <li>
-                            <div class="about-mobile-icon" style="background-image: url('wood_slice_2.png');"></div>
-                            <span>Prostor pro vlastní objevování</span>
-                        </li>
-                        <li>
-                            <div class="about-mobile-icon" style="background-image: url('wood_slice_3.png');"></div>
-                            <span>Dobrodružství nekončí v&nbsp;mobilu</span>
-                        </li>
-                    </ul>
-                    <img src="about_1.webp" alt="Děti v lese" class="about-mobile-img">
+        <section class="ukol">
+            <picture>
+                <source media="(min-width: 760px)" srcset="uvod_les_siroky.webp">
+                <img class="ukol__les" src="uvod_les.webp" alt="" loading="lazy">
+            </picture>
+            <div class="ukol__obsah sirka">
+                <div class="ukol__text">
+                    <h2 class="nadpis">Takhle vypadá&nbsp;úkol</h2>
+                    <p class="popis">Přečtete si ho, nebo si ho necháte přečíst. Pak už mobil nepotřebujete.</p>
                 </div>
-
-                <div class="about-path-footer aos">
-                    <p class="footer-quote">
-                        Není to aplikace, kterou dokončíte.<br>
-                        <strong>Je to cesta, po které se vydáte.</strong>
-                    </p>
-                </div>
+                <div class="telefon"><img src="uvod_ukol.webp" width="780" height="1600" alt="Obrazovka aplikace s úkolem Strom větší než ty" loading="lazy"></div>
             </div>
         </section>
 
-        <!-- Audience -->
-        <section id="audience" class="section section--light section--audience">
-            <div class="container" style="position: relative; z-index: 2;">
-                <div class="aos" style="text-align: center; margin-bottom: 3rem;">
-                    <h2 class="section__title">Pro koho je Wildero?</h2>
-                    <div class="section-divider"></div>
-                    <p class="text-lead" style="margin: 1.5rem auto 0; color: var(--color-text-light);">
-                        Pro každého, kdo chce jít ven — a&nbsp;najít v&nbsp;tom radost i&nbsp;smysl.
-                    </p>
-                </div>
-
-                <div class="audience-zigzag">
-                    <!-- Rodiny -->
-                    <div class="audience-row aos">
-                        <div class="audience-row__img">
-                            <img src="audience_1.webp" alt="Ilustrace rodiny venku">
-                        </div>
-                        <div class="audience-row__text">
-                            <h3 class="audience-title">Pro rodiny s&nbsp;dětmi</h3>
-                            <p class="audience-text">
-                                Pro ty, kteří chtějí trávit čas spolu venku, ale ne vždy mají chuť vymýšlet program. Wildero dá procházce směr — a&nbsp;dětem nechá prostor běhat, lézt i&nbsp;objevovat po svém.
-                            </p>
+        <section class="cast prokoho" id="audience">
+            <div class="cast__hlava"><h2 class="nadpis">Pro koho je Wildero</h2></div>
+            <ul class="rada sirka">
+                <li>
+                    <div class="polozka">
+                        <div class="polozka__obrazek"><img src="uvod_rodiny.webp" width="600" height="600" alt="Rodina jde za ruce loukou" loading="lazy"></div>
+                        <div class="polozka__text">
+                            <h3>Pro&nbsp;rodiny</h3>
+                            <p>Chcete ven, ale nechce se vám vymýšlet program.</p>
                         </div>
                     </div>
-
-                    <!-- Deti -->
-                    <div class="audience-row audience-row--reverse aos">
-                        <div class="audience-row__img">
-                            <img src="audience_2.webp" alt="Ilustrace dětí objevujících přírodu">
-                        </div>
-                        <div class="audience-row__text">
-                            <h3 class="audience-title">Pro zvídavé i&nbsp;divoké děti</h3>
-                            <p class="audience-text">
-                                Pro děti, které si všimnou brouka v&nbsp;trávě i&nbsp;pro ty, které potřebují běžet k&nbsp;prvnímu stromu. Každé dítě si ve výpravě najde vlastní cestu za dobrodružstvím.
-                            </p>
+                </li>
+                <li>
+                    <div class="polozka">
+                        <div class="polozka__obrazek"><img src="uvod_deti.webp" width="600" height="600" alt="Kluk leze po stromě, holčička pozoruje brouka lupou" loading="lazy"></div>
+                        <div class="polozka__text">
+                            <h3>Pro&nbsp;zvídavé <br class="jen-pc">i&nbsp;divoké&nbsp;děti</h3>
+                            <p>Někdo zkoumá brouka, jiný leze na&nbsp;strom.</p>
                         </div>
                     </div>
-
-                    <!-- Dospeli -->
-                    <div class="audience-row aos">
-                        <div class="audience-row__img">
-                            <img src="audience_3.webp" alt="Ilustrace dospělého v přírodě">
-                        </div>
-                        <div class="audience-row__text">
-                            <h3 class="audience-title">Pro dospělé, kteří si chtějí provětrat hlavu</h3>
-                            <p class="audience-text">
-                                Pro chvíle, kdy chcete jít ven, mít cíl, ale žádný tlak. Výprava může být tichá, klidná — jen pro vás. Zastavte se, nadechněte se a najděte klid.
-                            </p>
+                </li>
+                <li>
+                    <div class="polozka">
+                        <div class="polozka__obrazek"><img src="uvod_vy.webp" width="600" height="600" alt="Žena jde sama lesní cestou" loading="lazy"></div>
+                        <div class="polozka__text">
+                            <h3>I&nbsp;jen pro&nbsp;vás</h3>
+                            <p>Projdete se a&nbsp;provětráte si hlavu.</p>
                         </div>
                     </div>
-                </div>
-            </div>
-            
-            <div class="wave-divider wave-bottom">
-                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                    <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" fill="#ffffff"></path>
-                </svg>
+                </li>
+            </ul>
+        </section>
+
+        <section class="wilda sirka" id="wilda">
+            <img src="uvod_wilda.webp" width="575" height="816" alt="Lišák Wilda s batůžkem zve s sebou ven" loading="lazy">
+            <div class="wilda__text">
+                <h2 class="nadpis">Wilda, průvodce pro&nbsp;děti</h2>
+                <p class="popis">Lišák Wilda posílá dětem dopisy a&nbsp;zve je ven. Výprava tak může začít i&nbsp;ve&nbsp;schránce.</p>
+                <a class="odkaz" href="shop.html">Prohlédnout výpravu v&nbsp;obálce</a>
             </div>
         </section>
 
-        <section id="how" class="section section--light">
-            <div class="container">
-                <div class="aos" style="text-align: center; margin-bottom: 2.5rem; position: relative; z-index: 5;">
-                    <h2 class="section__title">Jak funguje Wildero</h2>
-                    <div class="section-divider"></div>
-                    <p class="text-lead" style="margin: 1.5rem auto 0;  color: var(--color-text-light);">
-                        Jednoduše. Přirozeně. Venku.
-                    </p>
-                </div>
-
-                <div class="grid grid--4 how-grid how-desktop-only">
-                    <img src="path_line.png" class="how-path-line" alt="">
-                    <!-- Step 1 -->
-                    <div class="how-item aos aos-delay-1">
-                        <div class="how-icon">
-                            <img src="how_1.webp" alt="Rodina vybírá výpravu v aplikaci" class="how-image">
-                        </div>
-                        <h3 class="how-title">1. Vyberete si výpravu</h3>
-                        <p class="how-text">
-                            V&nbsp;aplikaci si vyberete výpravu podle chuti — krátkou nebo delší, klidnou nebo hravou.<br>
-                            Můžete začít <strong>okamžitě a&nbsp;kdekoliv</strong> – v&nbsp;lese za městem i&nbsp;v&nbsp;parku u&nbsp;domu. <br>Není potřeba dopředu nic chystat ani tisknout.
-                        </p>
-                    </div>
-
-                    <!-- Step 2 -->
-                    <div class="how-item aos aos-delay-2">
-                        <div class="how-icon">
-                            <img src="how_2.webp" alt="Ilustrace rodiny na cestě" class="how-image">
-                        </div>
-                        <h3 class="how-title">2. Vyrazíte ven</h3>
-                        <p class="how-text">
-                            Telefon zůstává spíš v&nbsp;kapse.<br>
-                            Výprava vás vede do přírody — k&nbsp;pohybu, objevování i&nbsp;obyčejnému bytí venku.
-                        </p>
-                    </div>
-
-                    <!-- Step 3 -->
-                    <div class="how-item aos aos-delay-3">
-                        <div class="how-icon">
-                            <img src="how_3_ukoly.webp" alt="Rodina společně staví domeček pro skřítky na pařezu" class="how-image">
-                        </div>
-                        <h3 class="how-title">3. Plníte úkoly a&nbsp;objevujete</h3>
-                        <p class="how-text">
-                            Cestou na vás čekají úkoly — hledáte stopy, stavíte domeček pro skřítky, pozorujete mraky.<br>
-                            Plníte je spolu, každý po svém.
-                        </p>
-                    </div>
-
-                    <!-- Step 4 -->
-                    <div class="how-item aos aos-delay-3">
-                        <div class="how-icon">
-                            <img src="how_4_zapisnik.webp" alt="Zápisník z výpravy s domečkem pro skřítky, nálepkou a plackou s Wildou" class="how-image">
-                        </div>
-                        <h3 class="how-title">4. Výprava pokračuje i&nbsp;po návratu</h3>
-                        <p class="how-text">
-                            Některé výpravy nekončí návratem domů.<br>
-                            Děti si odnášejí nálepku, kartičku nebo odznak — drobnou připomínku zážitku, který byl
-                            skutečný.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Mobile Version (Vertical Timeline) -->
-                <div class="how-mobile-only aos">
-                    <div class="how-timeline">
-                        <div class="how-mobile-step">
-                            <div class="how-mobile-icon">
-                                <img src="how_1.webp" alt="Výběr výpravy">
-                            </div>
-                            <div class="how-mobile-content">
-                                <h3>1. Vyberete si výpravu</h3>
-                                <p>Vyberte si v&nbsp;aplikaci výpravu podle chuti. Začít můžete okamžitě a&nbsp;kdekoliv.</p>
-                            </div>
-                        </div>
-
-                        <div class="how-mobile-step">
-                            <div class="how-mobile-icon">
-                                <img src="how_2.webp" alt="Cesta ven">
-                            </div>
-                            <div class="how-mobile-content">
-                                <h3>2. Vyrazíte ven</h3>
-                                <p>Telefon nechte v&nbsp;kapse. Výprava vás provede přírodou a&nbsp;hravým objevováním.</p>
-                            </div>
-                        </div>
-
-                        <div class="how-mobile-step">
-                            <div class="how-mobile-icon">
-                                <img src="how_3_ukoly.webp" alt="Plnění úkolů venku">
-                            </div>
-                            <div class="how-mobile-content">
-                                <h3>3. Plníte úkoly a&nbsp;objevujete</h3>
-                                <p>Cestou plníte úkoly — hledáte stopy, stavíte, pozorujete. Spolu, každý po svém.</p>
-                            </div>
-                        </div>
-
-                        <div class="how-mobile-step">
-                            <div class="how-mobile-icon">
-                                <img src="how_4_zapisnik.webp" alt="Zápisník z výpravy">
-                            </div>
-                            <div class="how-mobile-content">
-                                <h3>4. Dobrodružství pokračuje</h3>
-                                <p>Získejte nálepku, kartičku nebo odznak jako připomínku zážitku.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <section class="cast veci">
+            <div class="cast__hlava">
+                <h2 class="nadpis">Co se do&nbsp;mobilu nevejde</h2>
+                <p class="popis">Věci, které si děti osahají, připnou a&nbsp;pokreslí.</p>
             </div>
-        </section>
-
-        <!-- Wilda Mascot Section -->
-        <section id="wilda" class="section section--wilda">
-            <div class="container">
-                <div class="wilda-header aos" style="text-align: center; margin-bottom: 1.5rem !important;">
-                    <div class="wilda-badge" style="margin: 0 auto 1.5rem;">
-                        <svg class="wilda-badge-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="5.8" cy="11.5" rx="1.4" ry="2.2" transform="rotate(-30 5.8 11.5)"/><ellipse cx="9.8" cy="7.5" rx="1.5" ry="2.6" transform="rotate(-8 9.8 7.5)"/><ellipse cx="14.2" cy="7.5" rx="1.5" ry="2.6" transform="rotate(8 14.2 7.5)"/><ellipse cx="18.2" cy="11.5" rx="1.4" ry="2.2" transform="rotate(30 18.2 11.5)"/><path d="M 4.8 9.3 L 4.0 7.5 L 5.4 8.7 Z"/><path d="M 9.5 4.9 L 9.8 2.5 L 10.1 4.9 Z"/><path d="M 13.9 4.9 L 14.2 2.5 L 14.5 4.9 Z"/><path d="M 18.6 8.7 L 20.0 7.5 L 19.2 9.3 Z"/><path d="M 8 19.5 C 8 17.5 10 16.5 12 16.5 C 14 16.5 16 17.5 16 19.5 C 16 20.5 15.2 21 14.5 21 C 13.5 20.3 12.8 19.2 12 19.2 C 11.2 19.2 10.5 20.3 9.5 21 C 8.8 21 8 20.5 8 19.5 Z"/></svg>
-                        <span>PRO DĚTI NAVÍC</span>
-                    </div>
-                    <h2 class="section__title">
-                        Seznamte se s&nbsp;Wildou
-                    </h2>
-                    
-                    <p class="text-lead" style="margin: 1.5rem auto 0; max-width: 800px;">
-                        Wilda je liščí kamarád malých objevitelů. Posílá dětem dopisy z&nbsp;lesa a&nbsp;zve je ven. V&nbsp;lese je totiž pořád co objevovat.
-                    </p>
-
-                    <!-- Mobile-only mascot image – shown below heading and description on small screens -->
-                    <div class="wilda-visual-mobile" style="margin-top: 0; margin-bottom: 0;">
-                        <img src="wilda_dopis.webp" alt="Liška Wilda se zeleným šátkem čte dopis" class="wilda-mascot-img" loading="lazy">
-                    </div>
-                </div>
-
-                <div class="wilda-desktop-columns">
-                    <div class="wilda-features aos">
-                        <div class="wilda-feature">
-                            <div class="wilda-feature-icon">
-                                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="5.8" cy="11.5" rx="1.4" ry="2.2" transform="rotate(-30 5.8 11.5)"/><ellipse cx="9.8" cy="7.5" rx="1.5" ry="2.6" transform="rotate(-8 9.8 7.5)"/><ellipse cx="14.2" cy="7.5" rx="1.5" ry="2.6" transform="rotate(8 14.2 7.5)"/><ellipse cx="18.2" cy="11.5" rx="1.4" ry="2.2" transform="rotate(30 18.2 11.5)"/><path d="M 4.8 9.3 L 4.0 7.5 L 5.4 8.7 Z"/><path d="M 9.5 4.9 L 9.8 2.5 L 10.1 4.9 Z"/><path d="M 13.9 4.9 L 14.2 2.5 L 14.5 4.9 Z"/><path d="M 18.6 8.7 L 20.0 7.5 L 19.2 9.3 Z"/><path d="M 8 19.5 C 8 17.5 10 16.5 12 16.5 C 14 16.5 16 17.5 16 19.5 C 16 20.5 15.2 21 14.5 21 C 13.5 20.3 12.8 19.2 12 19.2 C 11.2 19.2 10.5 20.3 9.5 21 C 8.8 21 8 20.5 8 19.5 Z"/></svg>
-                            </div>
-                            <div class="wilda-feature-text">
-                                <h3>Dobrodružství začíná ve schránce</h3>
-                                <p>Dopis od Wildy otevírá výpravu. Děti ho otevřou, přečtou si, co se v&nbsp;lese děje, a&nbsp;vyrazí.</p>
-                            </div>
-                        </div>
-                        <div class="wilda-feature">
-                            <div class="wilda-feature-icon">
-                                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="5.8" cy="11.5" rx="1.4" ry="2.2" transform="rotate(-30 5.8 11.5)"/><ellipse cx="9.8" cy="7.5" rx="1.5" ry="2.6" transform="rotate(-8 9.8 7.5)"/><ellipse cx="14.2" cy="7.5" rx="1.5" ry="2.6" transform="rotate(8 14.2 7.5)"/><ellipse cx="18.2" cy="11.5" rx="1.4" ry="2.2" transform="rotate(30 18.2 11.5)"/><path d="M 4.8 9.3 L 4.0 7.5 L 5.4 8.7 Z"/><path d="M 9.5 4.9 L 9.8 2.5 L 10.1 4.9 Z"/><path d="M 13.9 4.9 L 14.2 2.5 L 14.5 4.9 Z"/><path d="M 18.6 8.7 L 20.0 7.5 L 19.2 9.3 Z"/><path d="M 8 19.5 C 8 17.5 10 16.5 12 16.5 C 14 16.5 16 17.5 16 19.5 C 16 20.5 15.2 21 14.5 21 C 13.5 20.3 12.8 19.2 12 19.2 C 11.2 19.2 10.5 20.3 9.5 21 C 8.8 21 8 20.5 8 19.5 Z"/></svg>
-                            </div>
-                            <div class="wilda-feature-text">
-                                <h3>Venku vede aplikace i&nbsp;kartička</h3>
-                                <p>Úkoly z&nbsp;výpravy jsou v&nbsp;aplikaci. Telefon může zůstat rodičům v&nbsp;kapse.</p>
-                            </div>
-                        </div>
-                        <div class="wilda-feature">
-                            <div class="wilda-feature-icon">
-                                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="5.8" cy="11.5" rx="1.4" ry="2.2" transform="rotate(-30 5.8 11.5)"/><ellipse cx="9.8" cy="7.5" rx="1.5" ry="2.6" transform="rotate(-8 9.8 7.5)"/><ellipse cx="14.2" cy="7.5" rx="1.5" ry="2.6" transform="rotate(8 14.2 7.5)"/><ellipse cx="18.2" cy="11.5" rx="1.4" ry="2.2" transform="rotate(30 18.2 11.5)"/><path d="M 4.8 9.3 L 4.0 7.5 L 5.4 8.7 Z"/><path d="M 9.5 4.9 L 9.8 2.5 L 10.1 4.9 Z"/><path d="M 13.9 4.9 L 14.2 2.5 L 14.5 4.9 Z"/><path d="M 18.6 8.7 L 20.0 7.5 L 19.2 9.3 Z"/><path d="M 8 19.5 C 8 17.5 10 16.5 12 16.5 C 14 16.5 16 17.5 16 19.5 C 16 20.5 15.2 21 14.5 21 C 13.5 20.3 12.8 19.2 12 19.2 C 11.2 19.2 10.5 20.3 9.5 21 C 8.8 21 8 20.5 8 19.5 Z"/></svg>
-                            </div>
-                            <div class="wilda-feature-text">
-                                <h3>Malá památka domů</h3>
-                                <p>Nálepka do zápisníku nebo placka na batoh připomenou, co děti venku zažily.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="wilda-visual aos">
-                        <img src="wilda_dopis.webp" alt="Liška Wilda se zeleným šátkem čte dopis" class="wilda-mascot-img" loading="lazy">
-                    </div>
-                </div>
-
-
-            </div>
-        </section>
-
-        <!-- World of Rewards -->
-        <section id="rewards" class="section section--light">
-            <div class="container" style="text-align: center;">
-                <div class="aos" style="margin-bottom: 3rem;">
-                    <h2 class="section__title">Co si z&nbsp;výpravy odnesete domů</h2>
-                    <div class="section-divider"></div>
-                    <p class="text-lead" style="margin: 1.5rem auto 0;  color: var(--color-text-light);">
-                        Nejde o&nbsp;výhru. Jde o&nbsp;vzpomínku.
-                    </p>
-                </div>
-
-                <div class="real-rewards">
-                    <figure class="real-reward aos aos-delay-1">
-                        <div class="real-reward__img"><img src="odmeny_obalka.webp" alt="Dopis od Wildy a omalovánka k výpravě Lesní akrobati" loading="lazy"></div>
-                        <figcaption>
+            <ul class="rada sirka">
+                <li>
+                    <div class="polozka">
+                        <div class="polozka__obrazek"><img src="uvod_obalka.webp" width="720" height="518" alt="Dopis od Wildy s obálkou" loading="lazy"></div>
+                        <div class="polozka__text">
                             <h3>Výprava v&nbsp;obálce</h3>
-                            <p>Wildův dopis a&nbsp;pár lesních překvapení. Přijde poštou a&nbsp;výprava začne otevřením obálky.</p>
-                        </figcaption>
-                    </figure>
-                    <figure class="real-reward aos aos-delay-2">
-                        <div class="real-reward__img real-reward__img--badges"><img src="odmeny_placky.webp" alt="Tři placky Wildero: Malý objevitel, Velký dobrodruh, Dobrodružství začíná" loading="lazy"></div>
-                        <figcaption>
-                            <h3>Placky na batoh</h3>
-                            <p>Malé placky s&nbsp;Wildou, které můžete připnout na batoh a&nbsp;vzít s&nbsp;sebou na další výpravu.</p>
-                        </figcaption>
-                    </figure>
-                    <figure class="real-reward aos aos-delay-3">
-                        <div class="real-reward__img real-reward__img--book"><img src="odmeny_sesit.webp" alt="Kroužkový sešit Wildero – kniha lesních objevů" loading="lazy"></div>
-                        <figcaption>
-                            <h3>Kniha lesních objevů</h3>
-                            <p>Sešit na kresby, zápisky a&nbsp;nálepky. Děti si ho dozdobí podle sebe.</p>
-                        </figcaption>
-                    </figure>
-                </div>
-
-                <div class="rewards-text-block aos aos-delay-4" style="max-width: 800px; margin: 0 auto;">
-                    <p>Nejsou to odměny za výkon. Jsou to malé připomínky toho, co jste venku spolu zažili.</p>
-                    <div
-                        style="margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                        <a href="zacit.html" class="btn btn--primary">Vyzkoušet Wildero</a>
-                        <a href="shop.html" class="btn btn--secondary">Prohlédnout e-shop</a>
+                            <p>Dopis od&nbsp;Wildy a&nbsp;pár lesních překvapení.</p>
+                        </div>
                     </div>
-                </div>
-            </div>
+                </li>
+                <li>
+                    <div class="polozka">
+                        <div class="polozka__obrazek polozka__obrazek--placky"><picture><source media="(min-width: 760px)" srcset="uvod_placky.webp" width="1280" height="480"><img src="uvod_placka.webp" width="420" height="420" alt="Placky s lišákem Wildou" loading="lazy"></picture></div>
+                        <div class="polozka__text">
+                            <h3>Placky na&nbsp;batoh</h3>
+                            <p>Připnete je a&nbsp;jdou s&nbsp;vámi zase ven.</p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="polozka">
+                        <div class="polozka__obrazek polozka__obrazek--sesit"><img src="uvod_sesit.webp" width="620" height="860" alt="Kroužkový sešit Kniha lesních objevů" loading="lazy"></div>
+                        <div class="polozka__text">
+                            <h3>Kniha lesních objevů</h3>
+                            <p>Sešit na&nbsp;kresby, zápisky a&nbsp;nálepky.</p>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <div class="veci__odkaz"><a class="odkaz" href="shop.html">Nakouknout do&nbsp;e-shopu</a></div>
+        </section>
+
+        <section class="konec">
+            <picture>
+                <source media="(min-width: 760px)" srcset="uvod_les_siroky.webp">
+                <img class="konec__les" src="uvod_les.webp" alt="" loading="lazy">
+            </picture>
+            <h2 class="nadpis">Tak pojďme ven</h2>
+            <a href="zacit.html" class="tlacitko tlacitko--bile">Vybrat první výpravu</a>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container footer__container">
-            <div class="footer__links">
-                <a href="onas.html">O&nbsp;nás</a>
-                <a href="kontakt.html">Kontakt</a>
-                <a href="podminky.html">Podmínky</a>
-                <a href="soukromi.html">Ochrana soukromí</a>
-                <a href="odstoupeni.html">Odstoupení od smlouvy</a>
-            </div>
-            <div class="footer__copyright">
-                &copy; 2026 Wildero. Všechna práva vyhrazena.
-            </div>
-        </div>
+    <footer class="paticka">
+        <ul>
+            <li><a href="onas.html">O&nbsp;nás</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="shop.html">E-shop</a></li>
+            <li><a href="podminky.html">Podmínky</a></li>
+            <li><a href="soukromi.html">Soukromí</a></li>
+            <li><a href="odstoupeni.html">Odstoupení od&nbsp;smlouvy</a></li>
+        </ul>
+        <p>&copy; 2026 Wildero. Všechna práva vyhrazena.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
 </body>
 
 </html>

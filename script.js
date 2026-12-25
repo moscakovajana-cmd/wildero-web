@@ -124,11 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function showCookieBanner() {
-        // Úvodní stránka má kratší text, aby lišta nezakrývala nadpis a tlačítko
-        const cookieText = document.body.classList.contains('uvodni')
-            ? 'Používáme cookies, aby web fungoval a mohli jsme ho zlepšovat.'
-            : `<strong>Používáme cookies</strong> 🍪<br>
-                        Aby Wildero fungovalo správně a mohli jsme ho zlepšovat, potřebujeme ukládat malé soubory cookies.`;
+        const cookieText = 'Používáme cookies, aby web fungoval a mohli jsme ho zlepšovat.';
 
         // Inject HTML
         const bannerHTML = `

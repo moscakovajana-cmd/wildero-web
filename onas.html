@@ -10,10 +10,8 @@
     <title>O&nbsp;nás | Wildero</title>
     <meta name="description"
         content="Kdo jsme a proč jsme vytvořili Wildero - projekt pro rodiny, které chtějí trávit více času venku.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400..700;1,400..700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="sjednoceni.css">
 
     <!-- SEO & Social -->
     <link rel="canonical" href="https://wildero.cz/onas.html">
@@ -22,106 +20,95 @@
     <meta property="og:title" content="O nás | Wildero">
     <meta property="og:description"
         content="Kdo jsme a proč jsme vytvořili Wildero - projekt pro rodiny, které chtějí trávit více času venku.">
-    <meta property="og:image" content="https://wildero.cz/hero_bg_landscape.jpg">
+    <meta property="og:image" content="https://wildero.cz/uvod_sdileni.jpg">
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://wildero.cz/onas.html">
     <meta property="twitter:title" content="O nás | Wildero">
     <meta property="twitter:description"
         content="Kdo jsme a proč jsme vytvořili Wildero - projekt pro rodiny, které chtějí trávit více času venku.">
-    <meta property="twitter:image" content="https://wildero.cz/hero_bg_landscape.jpg">
+    <meta property="twitter:image" content="https://wildero.cz/uvod_sdileni.jpg">
 </head>
 
-<body>
+<body class="podstranka">
 
     <!-- Header -->
     <header class="header header--home" id="main-header">
         <div class="container header__container">
-            <!-- Logo -->
             <a href="index.html" class="header__logo">
-                <img src="logo_new.png" alt="Wildero Logo">
+                <img src="uvod_logo.webp" width="960" height="296" alt="Wildero – úvodní stránka">
             </a>
 
-            <!-- Navigation Links -->
-            <nav class="header__nav">
+            <nav class="header__nav" aria-label="Hlavní">
                 <ul class="header__menu">
-                    <li><a href="index.html#about" class="header__link">Co je Wildero</a></li>
+                    <li><a href="index.html#how" class="header__link">Jak to funguje</a></li>
                     <li><a href="index.html#audience" class="header__link">Pro koho je</a></li>
-                    <li><a href="index.html#how" class="header__link">Jak funguje</a></li>
+                    <li><a href="index.html#wilda" class="header__link">Wilda</a></li>
                     <li><a href="shop.html" class="header__link">E-shop</a></li>
                 </ul>
             </nav>
 
             <div class="header__cta-wrapper">
                 <a href="zacit.html" class="btn btn--primary header__cta">Vyzkoušejte zdarma</a>
-                <button class="header__toggle" aria-label="Otevřít menu">
+                <button class="header__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
                     <span></span>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
-        <div class="header__mobile-menu" id="mobile-menu">
+        <nav class="header__mobile-menu" id="mobile-menu" aria-label="Menu">
             <ul>
-                <li><a href="index.html#about" class="header__link">Co je Wildero</a></li>
-                <li><a href="index.html#audience" class="header__link">Pro koho je</a></li>
-                <li><a href="index.html#how" class="header__link">Jak funguje</a></li>
-                <li><a href="shop.html" class="header__link">E-shop</a></li>
-                <li><a href="zacit.html" class="header__link">Vyzkoušejte zdarma</a></li>
+                    <li><a href="index.html#how" class="header__link">Jak to funguje</a></li>
+                    <li><a href="index.html#audience" class="header__link">Pro koho je</a></li>
+                    <li><a href="index.html#wilda" class="header__link">Wilda</a></li>
+                    <li><a href="shop.html" class="header__link">E-shop</a></li>
+                    <li><a href="zacit.html" class="header__link">Vyzkoušejte zdarma</a></li>
             </ul>
-        </div>
+        </nav>
     </header>
 
     <main>
         <!-- About Section -->
-        <section class="section watercolor-cloud"
-            style="padding-top: calc(var(--header-height) + 4rem); padding-bottom: 6rem; background-image: url('hero_bg_landscape.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; position: relative;">
-            <div
-                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(253, 251, 246, 0.75); z-index: 0;">
-            </div>
-            <div class="container" style="max-width: 800px; position: relative; z-index: 1;">
+        <section class="section" style="padding-top: calc(var(--header-height) + 1.5rem); padding-bottom: 2rem;">
+            <div class="container onas__text" style="max-width: 740px;">
+                <img class="onas__obrazek" src="uvod_rodiny.webp" width="600" height="600" alt="Rodina jde za ruce loukou">
                 <h1 class="section__title" style="text-align: center; margin-bottom: 3rem;">
                     O&nbsp;nás
                 </h1>
 
-                <div
-                    style="background: rgba(255,255,255,0.6); padding: 3rem; border-radius: 20px; margin-bottom: 3rem;">
-                    <h2 style="font-size: 1.5rem; color: var(--color-primary); margin-bottom: 1.5rem;">
+                <div>
+                    <h2>
                         Kdo jsem
                     </h2>
-                    <p
-                        style="font-size: 1.1rem; line-height: 1.8; color: var(--color-text-main); margin-bottom: 1.5rem;">
+                    <p>
                         Jsem máma dvou malých dětí, která věří, že nejlepší chvíle se odehrávají venku.
                         Wildero vzniklo z&nbsp;touhy pomoci rodinám objevovat krásu přírody a&nbsp;trávit společný čas
                         na čerstvém vzduchu.
                     </p>
                 </div>
 
-                <div
-                    style="background: rgba(255,255,255,0.6); padding: 3rem; border-radius: 20px; margin-bottom: 3rem;">
-                    <h2 style="font-size: 1.5rem; color: var(--color-primary); margin-bottom: 1.5rem;">
+                <div>
+                    <h2>
                         Proč Wildero
                     </h2>
-                    <p
-                        style="font-size: 1.1rem; line-height: 1.8; color: var(--color-text-main); margin-bottom: 1.5rem;">
+                    <p>
                         V&nbsp;dnešní uspěchané době trávíme stále méně času venku. Děti rostou u&nbsp;obrazovek
                         a&nbsp;rodiče hledají způsoby, jak je dostat ven – ale často nevědí, kam jít nebo co dělat.
                     </p>
-                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--color-text-main);">
+                    <p>
                         Wildero je moje odpověď. Jemný průvodce, který dává směr, ale nechává prostor
                         pro vlastní objevování a&nbsp;zážitky.
                     </p>
                 </div>
 
-                <div style="background: rgba(255,255,255,0.6); padding: 3rem; border-radius: 20px;">
-                    <h2 style="font-size: 1.5rem; color: var(--color-primary); margin-bottom: 1.5rem;">
+                <div>
+                    <h2>
                         Co si přeji
                     </h2>
-                    <p
-                        style="font-size: 1.1rem; line-height: 1.8; color: var(--color-text-main); margin-bottom: 1.5rem;">
+                    <p>
                         Mým přáním je, aby rodiny trávily více času společně venku. Aby děti poznávaly přírodu,
                         objevovaly nová místa a&nbsp;vytvářely si vzpomínky, které jim zůstanou na celý život.
                     </p>
-                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--color-text-main);">
+                    <p>
                         Chci, aby každá procházka byla malým dobrodružstvím. Aby rodiče i&nbsp;děti měli důvod
                         vyrazit ven – a&nbsp;aby se domů vraceli spokojení, unavení a&nbsp;plní zážitků.
                     </p>
@@ -135,22 +122,21 @@
         </section>
     </main>
 
-    <footer class="footer" id="footer">
-        <div class="container footer__container">
-            <div class="footer__links">
-                <a href="onas.html">O&nbsp;nás</a>
-                <a href="kontakt.html">Kontakt</a>
-                <a href="podminky.html">Podmínky</a>
-                <a href="soukromi.html">Ochrana soukromí</a>
-                <a href="odstoupeni.html">Odstoupení od smlouvy</a>
-            </div>
-            <div class="footer__copyright">
-                &copy; 2026 Wildero. Všechna práva vyhrazena.
-            </div>
-        </div>
+    <div class="pas-lesa" aria-hidden="true"></div>
+
+    <footer class="paticka">
+        <ul>
+            <li><a href="onas.html">O&nbsp;nás</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="shop.html">E-shop</a></li>
+            <li><a href="podminky.html">Podmínky</a></li>
+            <li><a href="soukromi.html">Soukromí</a></li>
+            <li><a href="odstoupeni.html">Odstoupení od&nbsp;smlouvy</a></li>
+        </ul>
+        <p>&copy; 2026 Wildero. Všechna práva vyhrazena.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 
 </html>

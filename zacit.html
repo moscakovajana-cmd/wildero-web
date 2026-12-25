@@ -10,10 +10,8 @@
     <title>Stáhnout Wildero - Dobrodružství v&nbsp;kapse</title>
     <meta name="description"
         content="Zjistěte, jak si snadno přidat Wildero na plochu svého telefonu a vyrazit na výpravu.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400..700;1,400..700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="sjednoceni.css">
 
     <!-- SEO & Social -->
     <link rel="canonical" href="https://wildero.cz/zacit.html">
@@ -22,53 +20,50 @@
     <meta property="og:title" content="Stáhnout Wildero - Dobrodružství v kapse">
     <meta property="og:description"
         content="Zjistěte, jak si snadno přidat Wildero na plochu svého telefonu a vyrazit na výpravu.">
-    <meta property="og:image" content="https://wildero.cz/hero_bg_landscape.jpg">
+    <meta property="og:image" content="https://wildero.cz/uvod_sdileni.jpg">
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://wildero.cz/zacit.html">
     <meta property="twitter:title" content="Stáhnout Wildero - Dobrodružství v kapse">
     <meta property="twitter:description"
         content="Zjistěte, jak si snadno přidat Wildero na plochu svého telefonu a vyrazit na výpravu.">
-    <meta property="twitter:image" content="https://wildero.cz/hero_bg_landscape.jpg">
+    <meta property="twitter:image" content="https://wildero.cz/uvod_sdileni.jpg">
 </head>
 
-<body>
+<body class="podstranka">
 
     <!-- Header -->
     <header class="header header--home" id="main-header">
         <div class="container header__container">
-            <!-- Logo -->
             <a href="index.html" class="header__logo">
-                <img src="logo_new.png" alt="Wildero Logo">
+                <img src="uvod_logo.webp" width="960" height="296" alt="Wildero – úvodní stránka">
             </a>
 
-            <!-- Navigation Links -->
-            <nav class="header__nav">
+            <nav class="header__nav" aria-label="Hlavní">
                 <ul class="header__menu">
-                    <li><a href="index.html#about" class="header__link">Co je Wildero</a></li>
+                    <li><a href="index.html#how" class="header__link">Jak to funguje</a></li>
                     <li><a href="index.html#audience" class="header__link">Pro koho je</a></li>
-                    <li><a href="index.html#how" class="header__link">Jak funguje</a></li>
+                    <li><a href="index.html#wilda" class="header__link">Wilda</a></li>
                     <li><a href="shop.html" class="header__link">E-shop</a></li>
                 </ul>
             </nav>
 
             <div class="header__cta-wrapper">
                 <a href="zacit.html" class="btn btn--primary header__cta">Vyzkoušejte zdarma</a>
-                <button class="header__toggle" aria-label="Otevřít menu">
+                <button class="header__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
                     <span></span>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
-        <div class="header__mobile-menu" id="mobile-menu">
+        <nav class="header__mobile-menu" id="mobile-menu" aria-label="Menu">
             <ul>
-                <li><a href="index.html#about" class="header__link">Co je Wildero</a></li>
-                <li><a href="index.html#audience" class="header__link">Pro koho je</a></li>
-                <li><a href="index.html#how" class="header__link">Jak funguje</a></li>
-                <li><a href="shop.html" class="header__link">E-shop</a></li>
-                <li><a href="index.html" class="header__link">Zpět na úvod</a></li>
+                    <li><a href="index.html#how" class="header__link">Jak to funguje</a></li>
+                    <li><a href="index.html#audience" class="header__link">Pro koho je</a></li>
+                    <li><a href="index.html#wilda" class="header__link">Wilda</a></li>
+                    <li><a href="shop.html" class="header__link">E-shop</a></li>
+                    <li><a href="zacit.html" class="header__link">Vyzkoušejte zdarma</a></li>
             </ul>
-        </div>
+        </nav>
     </header>
 
     <main>
@@ -83,7 +78,7 @@
                     <div class="hero-zacit__actions">
                         <a href="https://app.wildero.cz" class="btn btn--primary">Vybrat první výpravu</a>
                         <div class="hero-zacit__info">
-                            <span class="hero-zacit__sparkle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></span> 1 výprava ihned, další 2 zdarma po registraci
+                            <span class="hero-zacit__sparkle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></span> První výprava hned, další tři po bezplatné registraci
                         </div>
                     </div>
                 </div>
@@ -94,43 +89,42 @@
         </section>
 
         <!-- Quote Section -->
-        <section class="section" style="background: #FDFBF6; padding: 3rem 0; border-top: 1px solid #f0eee8; border-bottom: 1px solid #f0eee8;">
-            <div class="container" style="text-align: center; max-width: 550px;">
-                <div style="margin-bottom: 1.2rem; color: #A4B2A5; font-size: 1.3rem;">🌿</div>
-                <p style="font-size: 1.4rem; font-family: 'Lora', serif; font-style: italic; color: #2D462F; line-height: 1.5; font-weight: 500;">
-                    „Někdy stačí malý impuls. Wildero dává procházce směr – zbytek je na vás."
+        <section class="section" style="padding: 2.5rem 0;">
+            <div class="container zacit-citat">
+                <p>
+                    „Někdy stačí malý impuls. Wildero dává procházce směr – zbytek je na vás.“
                 </p>
             </div>
         </section>
 
         <!-- PWA Installation Section -->
-        <section class="section" style="padding-top: 5rem; padding-bottom: 7rem; background: #FDFBF6; border-top: 1px solid #f0eee8;">
+        <section class="section" style="padding: 3.5rem 0 3rem;">
             <div class="container" style="max-width: 900px;">
-                <h2 style="text-align: center; font-size: 2.2rem; color: #2D462F; margin-bottom: 1rem; font-family: 'Lora', serif;">Wildero vždy po ruce</h2>
-                <p style="text-align: center; color: #6D7C6F; margin-bottom: 4rem; font-size: 1.1rem;">Přidejte si aplikaci na plochu a&nbsp;vyrazte ven jedním kliknutím.</p>
+                <h2 class="section__title" style="margin-bottom: .75rem;">Wildero vždy po ruce</h2>
+                <p style="text-align: center; margin-bottom: 2.5rem; font-size: 1.2rem;">Přidejte si aplikaci na plochu a&nbsp;vyrazte ven jedním kliknutím.</p>
                 
                 <div class="grid grid--2" style="gap: 2.5rem;">
                     <!-- iOS -->
-                    <div style="background: white; padding: 2.5rem; border-radius: 28px; border: 1px solid #EAE8E0; box-shadow: 0 10px 30px rgba(0,0,0,0.02);">
-                        <h3 style="font-size: 1.4rem; color: #2D462F; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; font-family: 'Lora', serif;">
+                    <div class="zacit-karta">
+                        <h3>
                             iPhone &amp; iPad
                         </h3>
-                        <ul style="list-style: none; padding: 0; color: #6D7C6F; font-size: 1.05rem; display: flex; flex-direction: column; gap: 1.2rem;">
-                            <li style="display: flex; gap: 1rem;"><span style="color: #385E3C; font-weight: 800; font-size: 1.2rem;">1.</span> Otevřete Safari a&nbsp;jděte na app.wildero.cz</li>
-                            <li style="display: flex; gap: 1rem;"><span style="color: #385E3C; font-weight: 800; font-size: 1.2rem;">2.</span> Klepněte na ikonu sdílení (čtvereček se šipkou)</li>
-                            <li style="display: flex; gap: 1rem;"><span style="color: #385E3C; font-weight: 800; font-size: 1.2rem;">3.</span> Zvolte „Přidat na plochu"</li>
+                        <ul>
+                            <li><span>1.</span> Otevřete Safari a&nbsp;jděte na app.wildero.cz</li>
+                            <li><span>2.</span> Klepněte na ikonu sdílení (čtvereček se šipkou)</li>
+                            <li><span>3.</span> Zvolte „Přidat na plochu“</li>
                         </ul>
                     </div>
                     
                     <!-- Android -->
-                    <div style="background: white; padding: 2.5rem; border-radius: 28px; border: 1px solid #EAE8E0; box-shadow: 0 10px 30px rgba(0,0,0,0.02);">
-                        <h3 style="font-size: 1.4rem; color: #2D462F; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; font-family: 'Lora', serif;">
+                    <div class="zacit-karta">
+                        <h3>
                             Android
                         </h3>
-                        <ul style="list-style: none; padding: 0; color: #6D7C6F; font-size: 1.05rem; display: flex; flex-direction: column; gap: 1.2rem;">
-                            <li style="display: flex; gap: 1rem;"><span style="color: #385E3C; font-weight: 800; font-size: 1.2rem;">1.</span> Otevřete Chrome a&nbsp;jděte na app.wildero.cz</li>
-                            <li style="display: flex; gap: 1rem;"><span style="color: #385E3C; font-weight: 800; font-size: 1.2rem;">2.</span> Klepněte na tři tečky vpravo nahoře</li>
-                            <li style="display: flex; gap: 1rem;"><span style="color: #385E3C; font-weight: 800; font-size: 1.2rem;">3.</span> Zvolte „Instalovat aplikaci"</li>
+                        <ul>
+                            <li><span>1.</span> Otevřete Chrome a&nbsp;jděte na app.wildero.cz</li>
+                            <li><span>2.</span> Klepněte na tři tečky vpravo nahoře</li>
+                            <li><span>3.</span> Zvolte „Instalovat aplikaci“</li>
                         </ul>
                     </div>
                 </div>
@@ -138,22 +132,21 @@
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container footer__container">
-            <div class="footer__links">
-                <a href="onas.html">O&nbsp;nás</a>
-                <a href="kontakt.html">Kontakt</a>
-                <a href="podminky.html">Podmínky</a>
-                <a href="soukromi.html">Ochrana soukromí</a>
-                <a href="odstoupeni.html">Odstoupení od smlouvy</a>
-            </div>
-            <div class="footer__copyright">
-                &copy; 2026 Wildero. Všechna práva vyhrazena.
-            </div>
-        </div>
+    <div class="pas-lesa" aria-hidden="true"></div>
+
+    <footer class="paticka">
+        <ul>
+            <li><a href="onas.html">O&nbsp;nás</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="shop.html">E-shop</a></li>
+            <li><a href="podminky.html">Podmínky</a></li>
+            <li><a href="soukromi.html">Soukromí</a></li>
+            <li><a href="odstoupeni.html">Odstoupení od&nbsp;smlouvy</a></li>
+        </ul>
+        <p>&copy; 2026 Wildero. Všechna práva vyhrazena.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 
 </html>

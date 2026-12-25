@@ -1,0 +1,139 @@
+/* Sjednocený vzhled vnitřních stránek s úvodní stránkou (načítá se jako poslední, po styles.css a shop.css) */
+@font-face { font-family: 'Nunito'; src: url('nunito-latin-wght-normal.woff2') format('woff2'); font-weight: 200 1000; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Nunito'; src: url('nunito-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 200 1000; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0; }
+:root {
+    --color-primary: #4B7619; --color-primary-dark: #305417; --color-secondary: #EEF3DD;
+    --color-text-main: #305417; --color-text-light: #3d4a35; --color-bg: #FBF9F4;
+    --text: #3d4a35; --tmava: #305417; --zelena: #4B7619;
+    --font-family: 'Nunito', system-ui, sans-serif;
+    --header-height: 96px; --header-height-scrolled: 76px;
+    --shadow-soft: 0 8px 24px rgba(48, 84, 23, .07); --shadow-hover: 0 12px 32px rgba(48, 84, 23, .12);
+}
+body, button, input, select, textarea { font-family: 'Nunito', system-ui, sans-serif; }
+body { font-weight: 500; }
+h1, h2, h3, h4, [style*="Lora"] { font-family: 'Nunito', system-ui, sans-serif !important; font-weight: 800; letter-spacing: -.02em; color: var(--tmava); }
+h1, h1.section__title { font-size: clamp(34px, 5vw, 56px) !important; line-height: 1.06; }
+h2.section__title { font-size: clamp(28px, 3.6vw, 42px); }
+strong, b { font-weight: 800; }
+.watercolor-cloud, .watercolor-cloud::before, .watercolor-cloud::after { background: none !important; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--tmava); outline-offset: 2px; }
+
+/* Tlačítka */
+.btn { font-weight: 800; font-size: 1.05rem; border-radius: 16px; min-height: 48px; box-shadow: none; }
+.btn--primary { background: var(--zelena); color: #FDFBF6; box-shadow: none; }
+.btn--primary:hover { background: #3f6414; color: #fff; box-shadow: none; }
+.btn--secondary { background: #fff; color: var(--tmava); border: 2px solid #C9D6AE; box-shadow: none; }
+.btn--secondary:hover { background: #F4F8E8; color: var(--tmava); border-color: var(--zelena); }
+
+/* Hlavička */
+.podstranka .header { background: rgba(251, 249, 244, .96); }
+.podstranka .header__logo img, .podstranka .header.scrolled .header__logo img { width: auto; height: 60px; }
+.podstranka .header.scrolled .header__logo img { height: 48px; }
+.podstranka .header__menu .header__link { font-weight: 700; font-size: 1.05rem; }
+@media (max-width: 900px) {
+    :root { --header-height: 76px; --header-height-scrolled: 68px; }
+    .podstranka .header .header__logo img, .podstranka .header.scrolled .header__logo img { height: 44px !important; width: auto !important; max-width: none; margin: 0; transform: none; }
+    .podstranka .header__toggle { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -10px; position: relative; z-index: 1002; transform: none; color: var(--tmava); }
+    .podstranka .header__toggle span, .podstranka .header__toggle span::after { display: block; width: 24px; height: 3px; border-radius: 2px; background: currentColor; transition: transform .2s; position: static; opacity: 1; }
+    .podstranka .header__toggle span { transform: translateY(-5px); }
+    .podstranka .header__toggle span::before { display: none; }
+    .podstranka .header__toggle span::after { content: ""; transform: translateY(10px); }
+    .podstranka .header__toggle.open span { transform: rotate(45deg); }
+    .podstranka .header__toggle.open span::after { transform: rotate(-90deg); }
+    .podstranka .header__mobile-menu { height: auto; padding: calc(var(--header-height) + 4px) 28px 28px; background: #FBF9F4; backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 0 0 24px 24px; box-shadow: 0 18px 40px rgba(48, 84, 23, .18); transition: opacity .2s, visibility .2s; }
+    .podstranka .header__mobile-menu ul { text-align: left; }
+    .podstranka .header__mobile-menu li { border: 0; margin: 0; transform: none; opacity: 1; transition: none; }
+    .podstranka .header__mobile-menu a, .podstranka .header__mobile-menu li:last-child a { display: block; padding: 13px 4px; background: none; color: var(--tmava); font-size: 24px; font-weight: 800; border-radius: 8px; letter-spacing: 0; }
+    .podstranka .header__mobile-menu a::after { display: none; }
+}
+
+/* Karty a formuláře */
+.card, .contact-form, .reward-item-new, .shop-card, .shop-package { border-radius: 24px; border-color: #E4E8D6; box-shadow: var(--shadow-soft); }
+.contact-form { background: #fff; }
+.form-label { font-weight: 800; }
+.form-control { border: 1.5px solid #C9D6AE; }
+.form-poznamka { margin: 12px 0 0; font-size: .95rem; text-align: center; }
+
+/* Stránky s textem */
+.onas__obrazek { display: block; width: min(300px, 74vw); height: auto; margin: 0 auto 8px; }
+.onas__text > div + div { margin-top: 44px; }
+.onas__text h2 { font-size: 28px; margin-bottom: 12px; }
+.onas__text p { font-size: 1.18rem; line-height: 1.7; color: var(--text); margin-bottom: 1rem; }
+
+/* Začít */
+.hero-zacit { padding-top: calc(var(--header-height) + 2.5rem); }
+.hero-zacit__content h1 { color: var(--tmava); }
+.hero-zacit__content p { font-size: 1.25rem; font-weight: 700; opacity: 1; }
+.hero-zacit__info { color: var(--text); font-weight: 700; font-size: 1.05rem; text-align: left; }
+.hero-zacit__sparkle { display: none; }
+@media (max-width: 900px) { .hero-zacit__info { display: block; text-align: center; width: 100%; } .podstranka .hero--small h1 { text-align: center; } }
+.zacit-citat { max-width: 640px !important; text-align: center; }
+.zacit-citat p { margin: 0; font-size: clamp(22px, 3vw, 30px); line-height: 1.35; font-weight: 800; color: var(--tmava); text-wrap: balance; }
+.zacit-karta { background: #fff; padding: 2.2rem; border-radius: 24px; border: 1px solid #E4E8D6; box-shadow: var(--shadow-soft); }
+.zacit-karta h3 { font-size: 1.6rem; margin-bottom: 1.2rem; }
+.zacit-karta li { display: flex; gap: .9rem; font-size: 1.12rem; color: var(--text); }
+.zacit-karta li + li { margin-top: 1rem; }
+.zacit-karta li span { color: var(--zelena); font-weight: 800; }
+
+.hero--small { min-height: 0 !important; height: auto !important; padding: calc(var(--header-height) + 2.5rem) 0 1.5rem !important; }
+.hero--small .hero__bg-placeholder { display: none; }
+.podstranka .hero--small .hero__content { max-width: 760px; margin: 0 auto; text-align: center; }
+h1.section__title { text-align: center !important; }
+
+/* E-shop */
+.shop-hero { min-height: 0; padding-top: calc(var(--header-height) + 3rem); padding-bottom: 3.5rem; }
+.shop-hero__bg { display: none; }
+.shop-hero__title { color: var(--tmava); }
+.shop-hero__subtitle { font-size: 1.25rem; font-weight: 700; line-height: 1.45; color: var(--text); }
+.shop-hero__visual img { box-shadow: none !important; border-radius: 0 !important; animation: none !important; -webkit-mask: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent) intersect, linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); }
+.shop-filters { background: rgba(251, 249, 244, .97); border-bottom: 0; padding: 1.1rem 0; }
+.shop-filter-btn { min-height: 44px; font-weight: 700; font-size: 1rem; background: #fff; border-color: #C9D6AE; color: var(--tmava); }
+.shop-filter-btn.active { background: var(--zelena); color: #fff; box-shadow: none; }
+.shop-products { padding: 2rem 0 4rem; }
+.shop-card__img-wrap { background: #F3F5E8; }
+.shop-card__title { font-size: 1.3rem; }
+.shop-card__desc { font-size: 1rem; }
+.shop-card__overlay { background: rgba(48, 84, 23, .45); }
+.shop-feature-section { background: none; }
+.shop-package__title { font-size: 1.6rem; color: var(--tmava); }
+.shop-package__desc { font-size: 1.05rem; }
+.shop-package__price { font-size: 1.8rem; color: var(--tmava); }
+.shop-package--featured { background: #EEF3DD; border-color: #C9D6AE; }
+.shop-package--featured h3, .shop-package--featured .shop-package__price { color: var(--tmava) !important; }
+.shop-package--featured p { color: var(--text) !important; }
+.shop-package--featured .btn--primary { background: var(--zelena); color: #fff; box-shadow: none; }
+.shop-package--featured .btn--primary:hover { background: #3f6414; }
+.shop-package__badge, .shop-card__badge--sale { background: #CFE07A; color: var(--tmava); font-weight: 800; font-size: .9rem; }
+.shop-shipping { background: none; padding: 0 0 2.5rem; }
+.shop-shipping__item { color: var(--text); }
+.shop-shipping__item strong { color: var(--tmava); font-size: 1.1rem; font-weight: 800; }
+.shop-shipping__item span { color: var(--text); font-size: 1rem; }
+.cart-fab { background: var(--zelena); }
+.cart-drawer:not(.open) { box-shadow: none; }
+.product-modal__gallery { background: #EDF2DC; }
+.product-modal__title { color: var(--tmava); }
+.shop-card__btn.added { background: #305417; }
+
+/* Les a patička */
+.pas-lesa { height: clamp(150px, 20vw, 270px); background: url('uvod_les_siroky.webp') 50% 58% / cover no-repeat; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48%, #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 48%, #000 70%, transparent); }
+.paticka { padding: 6px 12px 34px; text-align: center; font-weight: 700; }
+.paticka ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(14px, 2.6vw, 38px); max-width: 380px; margin: 0 auto; }
+.paticka a { display: block; padding: 11px 2px; font-size: 16px; color: var(--tmava); }
+.paticka a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.paticka p { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--text); }
+@media (min-width: 760px) { .paticka ul { max-width: none; } }
+
+@media (prefers-reduced-motion: reduce) { .aos { opacity: 1; transform: none; transition: none; } }
+@media print { .header, .pas-lesa, .paticka, .cta-centered, .cookie-banner { display: none !important; } .section { padding-top: 0 !important; } }
+
+/* Cookies: nízký proužek dole */
+.cookie-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2000; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -6px 24px rgba(48, 84, 23, .16); transform: translateY(110%); transition: transform .4s ease-out; }
+.cookie-banner.visible { transform: none; }
+.cookie-content { flex-direction: row; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 24px; }
+.cookie-text { font-size: 14px; line-height: 1.35; font-weight: 600; color: var(--text); text-align: center; }
+.cookie-actions { width: auto; flex-wrap: nowrap; display: flex; gap: 8px; }
+.btn--cookie { flex: none; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--zelena); border-radius: 12px; font: 800 15px 'Nunito', sans-serif; white-space: nowrap; cursor: pointer; }
+@media (max-width: 400px) { .cookie-actions { width: auto; flex-wrap: nowrap; gap: 6px; } .btn--cookie { padding: 0 9px; font-size: 14px; } }
+.btn--cookie-secondary { background: #fff; color: var(--tmava); }
+.btn--cookie-primary { background: var(--zelena); color: #fff; }
+

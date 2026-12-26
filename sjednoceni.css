@@ -149,3 +149,5 @@ h1.section__title { text-align: center !important; }
 .btn--cookie-secondary { background: #fff; color: var(--tmava); }
 .btn--cookie-primary { background: var(--zelena); color: #fff; }
 
+.hero-zacit__visual img { width: 100%; max-width: 560px; height: auto; margin: 0 auto; display: block; border-radius: 0; box-shadow: none; -webkit-mask: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent) intersect, linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent); }
+@media (max-width: 768px) { .hero-zacit__visual img { max-width: 380px; } }
